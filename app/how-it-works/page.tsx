@@ -17,19 +17,20 @@ export default function HowItWorksPage() {
       <PageHeader title="How It Works" intro={stepsIntro} />
 
       <section className="py-24">
-        <ol data-stagger className="mx-auto max-w-5xl space-y-20 px-4">
+        <ol data-stagger className="mx-auto max-w-6xl space-y-20 px-4 md:space-y-28">
           {steps.map((step, i) => (
             <li
               key={step.title}
-              className={`grid items-center gap-10 md:gap-16 ${i % 2 === 1 ? "md:grid-cols-[1fr_300px]" : "md:grid-cols-[300px_1fr]"}`}
+              className={`grid items-center gap-10 md:gap-16 ${i % 2 === 1 ? "md:grid-cols-[1fr_minmax(0,26rem)]" : "md:grid-cols-[minmax(0,26rem)_1fr]"}`}
             >
               <div className={`flex justify-center ${i % 2 === 1 ? "md:order-2" : ""}`}>
                 <Image
                   src={step.image}
                   alt={step.title}
-                  width={244}
-                  height={235}
-                  className="w-full max-w-[260px] rounded-3xl"
+                  width={1000}
+                  height={1000}
+                  sizes="(min-width: 768px) 26rem, 100vw"
+                  className="aspect-square w-full max-w-[26rem] rounded-3xl object-cover shadow-[0_20px_50px_rgba(23,21,18,0.12)]"
                 />
               </div>
               <div>

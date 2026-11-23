@@ -73,10 +73,18 @@ export default function Footer() {
           <iframe
             src={site.mapEmbed}
             title="MGRC location map"
-            className="h-56 w-full rounded-lg border-0"
+            className="hidden h-56 w-full rounded-lg border-0 md:block"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          <a
+            href={`https://maps.google.com/?q=${encodeURIComponent(site.company + ", " + site.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:border-gold hover:text-gold md:hidden"
+          >
+            Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <p className="mt-4 text-sm font-semibold uppercase text-gray-400">
             {site.company} ({site.regNo})
           </p>
@@ -84,8 +92,8 @@ export default function Footer() {
         </div>
 
         {/* Quick links */}
-        <nav aria-label="Footer">
-          <p className="mb-4 font-semibold text-white">Explore</p>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 md:block">
+          <p className="col-span-2 mb-4 font-semibold text-white">Explore</p>
           <ul className="space-y-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -93,7 +101,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <ul className="mt-5 space-y-2 border-t border-white/10 pt-5 text-sm">
+          <ul className="space-y-2 text-sm md:mt-5 md:border-t md:border-white/10 md:pt-5">
             {legalLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-gold">{l.label}</Link>

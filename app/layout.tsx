@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import Motion from "@/components/Motion";
 import PromoBar from "@/components/promo/PromoBar";
 import PromoPopup from "@/components/promo/PromoPopup";
 import { promoScript } from "@/lib/promo";
+import ShopChrome from "@/components/ShopChrome";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
+// General Sans (Fontshare, free for commercial use — licence in app/fonts/).
+// Self-hosted, so it works in the static build and doesn't depend on Fontshare's servers.
+// Semibold for headings, Regular for body text.
+const generalSans = localFont({
+  src: [
+    { path: "./fonts/GeneralSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/GeneralSans-Semibold.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -42,16 +43,22 @@ export default function RootLayout({
         {promoScript && <script dangerouslySetInnerHTML={{ __html: promoScript }} />}
       </head>
       <body
-        className={`${cormorant.variable} ${jakarta.variable} flex min-h-screen flex-col antialiased`}
+        className={`${generalSans.variable} flex min-h-screen flex-col antialiased`}
       >
-        <PromoBar />
-        <TopBar />
-        <Header />
+        <ShopChrome>
+          <PromoBar />
+          <TopBar />
+          <Header />
+        </ShopChrome>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <ShopChrome>
+          <Footer />
+        </ShopChrome>
+        {/* Floating WhatsApp button removed Nov 2026 (too many WhatsApp buttons). To bring it back: <WhatsAppButton /> */}
         <Motion />
-        <PromoPopup />
+        <ShopChrome>
+          <PromoPopup />
+        </ShopChrome>
       </body>
     </html>
   );

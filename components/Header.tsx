@@ -5,8 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
-import { navLinks, whatsappLink } from "@/lib/site";
+import { navLinks } from "@/lib/site";
 
 const clean = (p: string) => p.replace(/\/$/, "") || "/";
 
@@ -26,22 +25,30 @@ export default function Header() {
   const isActive = (href: string) =>
     clean(href) === "/" ? clean(pathname) === "/" : clean(pathname).startsWith(clean(href));
 
-  const orderLink = whatsappLink("Hi MGRC, I'd like to order a genetic test.");
+  // "Order now" WhatsApp button removed Nov 2026 (too many WhatsApp buttons on the page).
+
+  // Homepage only: see-through header over the hero video until the page is scrolled
+  // (or the phone menu is opened). Every other page keeps the white header.
+  const overlay = clean(pathname) === "/" && !scrolled && !open;
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${
-        scrolled ? "border-gray-200/70 shadow-[0_6px_20px_rgba(0,0,0,0.07)]" : "border-gray-200"
+      className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        overlay
+          ? "border-transparent bg-transparent"
+          : scrolled
+            ? "border-gray-200/70 bg-white/95 shadow-[0_6px_20px_rgba(0,0,0,0.07)] backdrop-blur"
+            : "border-gray-200 bg-white/95 backdrop-blur"
       }`}
     >
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 transition-[height] duration-300 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[height] duration-300 ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
         <Link href="/" aria-label="MGRC Shop home" className="shrink-0">
           <Image
-            src="/images/mgrc-logo.png"
+            src={overlay ? "/images/mgrc-logo-white.png" : "/images/mgrc-logo.png"}
             alt="Malaysian Genomics Resource Centre"
             width={245}
             height={100}
@@ -56,7 +63,9 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={`relative py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-300 ${
-                isActive(link.href) ? "text-ink after:scale-x-100" : "text-gray-600 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                isActive(link.href)
+                  ? `${overlay ? "text-white" : "text-ink"} after:scale-x-100`
+                  : `${overlay ? "text-white/80 hover:text-white" : "text-gray-600 hover:text-ink"} after:scale-x-0 hover:after:scale-x-100`
               }`}
             >
               {link.label}
@@ -64,19 +73,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={orderLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-night-light sm:inline-flex"
-          >
-            <FaWhatsapp className="text-gold" aria-hidden />
-            Order now
-          </a>
+        <div className="flex items-center gap-2 lg:justify-self-end">
           <button
             type="button"
-            className="p-2 text-ink lg:hidden"
+            className={`p-2 lg:hidden ${overlay ? "text-white" : "text-ink"}`}
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -100,17 +100,6 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <div className="p-4">
-            <a
-              href={orderLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-night px-5 py-3 font-semibold text-white"
-            >
-              <FaWhatsapp className="text-gold" aria-hidden />
-              Order now on WhatsApp
-            </a>
-          </div>
         </nav>
       )}
     </header>

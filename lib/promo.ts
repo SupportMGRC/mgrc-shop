@@ -29,6 +29,9 @@ export type Promo = {
   prices: Record<string, Partial<Record<Tier, string>>>;
   // "Buy 2" = two of the same report. The crossed-out price is 2 × the normal price.
   buy2: Record<string, Partial<Record<Tier, string>>>;
+  // Dtect PGx bundles: promo price per base product id (the product it is bundled with) and package.
+  // The crossed-out price is the normal bundle price in lib/products.ts.
+  bundles: Record<string, Partial<Record<Tier, string>>>;
   bar: string; // text in the promo bar
   popup: {
     eyebrow: string;
@@ -52,7 +55,11 @@ export const promo: Promo | null = {
     origene: { Essential: "RM2800", Premium: "RM3300" },
     littlegeneius: { Essential: "RM2400", Premium: "RM2600" },
   },
-  bar: "ORIGENE® from RM1800 · LittleGENEius from RM1500 · Buy 2 special prices",
+  bundles: {
+    origene: { Essential: "RM2600", Premium: "RM2850" },
+    littlegeneius: { Essential: "RM2300", Premium: "RM2400" },
+  },
+  bar: "ORIGENE® from RM1,800 · LittleGENEius from RM1,500 · Buy 2 special prices",
   popup: {
     eyebrow: "The MGRC Store is live",
     title: "Grand Launch",
@@ -71,6 +78,17 @@ export const activePromo: Promo | null = promo && Date.now() < Date.parse(promo.
 
 export function promoPrice(productId: string, tier: Tier): string | null {
   return activePromo?.prices[productId]?.[tier] ?? null;
+}
+
+// Promo price of a Dtect PGx bundle (baseId = "origene" or "littlegeneius")
+export function promoBundlePrice(baseId: string, tier: Tier): string | null {
+  return activePromo?.bundles[baseId]?.[tier] ?? null;
+}
+
+// Lowest promo bundle price for "Bundle from RM…" (baseId = "origene" or "littlegeneius")
+export function promoBundleFrom(baseId: string): string | null {
+  const prices = Object.values(activePromo?.bundles[baseId] ?? {}).filter(Boolean) as string[];
+  return prices.length ? `RM${Math.min(...prices.map(rm))}` : null;
 }
 
 export type Buy2Row = { tier: Tier; includes: string; price: string; was: string; save: string };
