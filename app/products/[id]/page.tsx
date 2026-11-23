@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiCheck, FiClock, FiDroplet, FiGlobe, FiFileText, FiExternalLink, FiBookOpen, FiUsers, FiArrowRight } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
-import PageHeader from "@/components/PageHeader";
-import ProductCard from "@/components/ProductCard";
-import MediaSlot from "@/components/MediaSlot";
-import HowItWorks from "@/components/home/HowItWorks";
+import { FiArrowRight } from "react-icons/fi";
+import ProductHero from "@/components/product/ProductHero";
+import ProductMore from "@/components/product/ProductMore";
+import ProfileSlider from "@/components/home/ProfileSlider";
 import Testimonials from "@/components/home/Testimonials";
 import VideoTestimonials from "@/components/VideoTestimonials";
-import { videoTestimonials, testimonials } from "@/lib/testimonials";
 import CtaBand from "@/components/home/CtaBand";
-import { products, getProduct, pgxAddOn } from "@/lib/products";
-import { whatsappLink } from "@/lib/site";
-import { activePromo, buy2Rows, hasPromo } from "@/lib/promo";
-import PromoPrice from "@/components/promo/PromoPrice";
+import { videoTestimonials, testimonials } from "@/lib/testimonials";
+import { products, getProduct } from "@/lib/products";
+import { liveProfiles } from "@/lib/profiles";
+
+// Product page (ORIGENE / LittleGENEius / Dtect PGx), redesigned Nov 2026:
+// dark hero + buy card → profile slider → inside your report → testimonials
+// → pair with Dtect PGx + other tests → chat CTA. Wording comes from lib/products.ts.
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -31,249 +31,74 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${product.name} | MGRC Shop`, description: product.tagline };
 }
 
+// slider titles, same as the homepage
+const SLIDER: Record<string, { tagline: string; introNote?: string }> = {
+  origene: { tagline: "One test, nine profiles of you." },
+  littlegeneius: { tagline: "Six ways to know your child better.", introNote: "One cheek swab for ages 3–12. Swipe to explore each profile." },
+  "dtect-pgx": { tagline: "Medicine, matched to your DNA." },
+};
+
 export default async function ProductPage({ params }: Props) {
   const { id } = await params;
   const product = getProduct(id);
   if (!product) notFound();
 
-  const facts = [
-    { icon: <FiUsers />, label: "Age group", value: product.forWho },
-    { icon: <FiDroplet />, label: "Sample", value: product.sampleType },
-    { icon: <FiClock />, label: "Results in", value: product.turnaround },
-    { icon: <FiGlobe />, label: "Report language", value: product.languages },
-  ];
-  const others = products.filter((p) => p.id !== product.id);
+  const profiles = liveProfiles(product.id as "origene" | "littlegeneius" | "dtect-pgx");
   const hasVideos = videoTestimonials.some((v) => v.product === product.id);
-  const shortName = product.name.replace("®", "");
-  const pgx = getProduct("dtect-pgx");
-  const addOn = product.id === "dtect-pgx" ? null : pgxAddOn(product.id);
   const quotes = testimonials.filter((t) => t.productId === product.id);
-  const onPromo = hasPromo(product.id);
-  const buy2 = buy2Rows(product.id);
+  const reportHref = `/sample-reports/#${product.sampleReportId}`;
+  const slider = SLIDER[product.id] ?? { tagline: product.tagline };
 
   return (
     <>
-      <PageHeader
-        title={product.name}
-        intro={product.tagline}
-        crumbs={[{ href: "/products/", label: "Our Products" }]}
-      />
+      <ProductHero id={product.id} />
 
-      {/* Cover + buy box */}
-      <section className="py-20">
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 md:grid-cols-2">
-          <div className="md:sticky md:top-28">
-            {product.photo ? (
-              <MediaSlot src={product.photo} alt={`${product.name} kit`} label="" className="aspect-[4/3] rounded-3xl" priority />
-            ) : (
-              <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-night">
-                <Image
-                  src={product.image}
-                  alt={`${product.name} report`}
-                  width={480}
-                  height={679}
-                  priority
-                  className="w-44 rounded-sm shadow-2xl md:w-52"
-                />
-              </div>
-            )}
+      {profiles.length > 0 && (
+        <ProfileSlider
+          productId={product.id}
+          productName={product.name}
+          tagline={slider.tagline}
+          coverage={product.coverage ?? `${profiles.length} medication profiles`}
+          cover={product.image}
+          reportHref={reportHref}
+          profiles={profiles}
+          introNote={slider.introNote}
+          flush
+        />
+      )}
+
+      {/* Inside your report */}
+      <section className="pd-inside" aria-labelledby="pd-inside-h">
+        <div className="pd-inside-wrap">
+          <div className="pd-inside-cover">
+            <Image src={product.image} alt={`${product.name} sample report cover`} width={480} height={679} />
           </div>
-
-          <div className="min-w-0">
-            <p className="text-lg leading-relaxed text-gray-700">{product.description}</p>
-
-            <dl className="mt-8 grid grid-cols-2 gap-3">
-              {facts.map((f) => (
-                <div key={f.label} className="rounded-xl bg-mist p-4">
-                  <dt className="flex items-center gap-2 text-sm text-gray-600">
-                    <span className="text-gold-dark" aria-hidden>{f.icon}</span>
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1 font-semibold text-ink">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-8 rounded-2xl border-2 border-gold p-6">
-              {onPromo && activePromo && (
-                <p className="promo-only mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-700">
-                  <span className="rounded-md bg-[#C9A55C] px-2.5 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">
-                    {activePromo.name}
-                  </span>
-                  Until {activePromo.endLabel}
-                </p>
-              )}
-              <div className="grid gap-3 sm:grid-cols-2">
-                {product.packages.map((pkg) => (
-                  <div key={pkg.tier} className="rounded-xl bg-mist p-4">
-                    <p className="text-sm font-semibold text-gray-600">{pkg.tier} Package</p>
-                    <p className="mt-1 text-3xl font-bold text-ink">
-                      <PromoPrice productId={product.id} pkg={pkg} />
-                    </p>
-                    <p className="mt-1 text-sm text-gray-600">{pkg.includes}</p>
-                  </div>
-                ))}
-              </div>
-              {buy2.length > 0 && (
-                <div className="promo-only mt-3 grid gap-3 sm:grid-cols-2">
-                  {buy2.map((row) => (
-                    <div key={row.tier} className="rounded-xl border border-[#ecd9b8] bg-[#fffaf1] p-4">
-                      <p className="text-sm font-semibold text-gold-dark">Buy 2 · {row.tier}</p>
-                      <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-3xl font-bold text-ink">
-                        <s className="text-[0.7em] font-medium text-gray-500"><span className="sr-only">Was </span>{row.was}</s>
-                        <span><span className="sr-only">Now </span>{row.price}</span>
-                      </p>
-                      <p className="mt-1 text-sm text-gray-600">2 × same report · save {row.save}</p>
-                    </div>
-                  ))}
-                  <p className="text-sm text-gray-600 sm:col-span-2">
-                    Mixing products? Ask us on WhatsApp and we&apos;ll help.
-                  </p>
-                </div>
-              )}
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {onPromo && activePromo && (
-                  <a
-                    href={whatsappLink(`Hi MGRC, I'd like to order ${product.name} (${activePromo.name}).`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="promo-only inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-[#e39a2a]"
-                  >
-                    <FaWhatsapp aria-hidden />
-                    Order via WhatsApp
-                  </a>
-                )}
-                <a
-                  href={whatsappLink(`Hi MGRC, I'd like to order ${product.name}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${onPromo ? "promo-off " : ""}inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-[#e39a2a]`}
-                >
-                  <FaWhatsapp aria-hidden />
-                  Order via WhatsApp
-                </a>
-                <Link
-                  href={`/sample-reports/#${product.sampleReportId}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 px-6 py-3.5 font-semibold text-ink transition-colors hover:border-ink"
-                >
-                  <FiFileText aria-hidden />
-                  See sample report
-                </Link>
-              </div>
-            </div>
-
-            {/* Upsell: add Dtect PGx to ORIGENE / LittleGENEius */}
-            {addOn && pgx && (
-              <Link
-                href={`/products/${pgx.id}/`}
-                className="group mt-4 flex items-center gap-4 rounded-2xl border border-gray-200 bg-[#fafaf8] p-4 transition-colors hover:border-gold"
-              >
-                <Image src={pgx.image} alt="" width={480} height={679} className="w-10 shrink-0 rounded-[2px] shadow-md" />
-                <span className="flex-1 text-sm leading-relaxed text-gray-600">
-                  <strong className="block text-base font-semibold text-ink">Add {pgx.name} from +{addOn.extra}</strong>
-                  Also find out how your genes affect your medicines. Bundle from {addOn.from}, as a separate report.
-                </span>
-                <span className="hidden items-center gap-1 text-sm font-semibold whitespace-nowrap text-gold-dark underline underline-offset-4 sm:inline-flex">
-                  See {pgx.name.replace("®", "")}
-                  <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </span>
-              </Link>
-            )}
-
-            {/* More about the product: its own website and brochure */}
-            <div className="mt-4 flex flex-wrap gap-3">
-              {product.website && (
-                <a
-                  href={product.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-                >
-                  Visit {shortName} website
-                  <FiExternalLink aria-hidden />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              )}
-              {product.brochures.length > 0 ? (
-                product.brochures.map((b) => (
-                  <a
-                    key={b.href}
-                    href={b.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-                  >
-                    <FiBookOpen aria-hidden />
-                    Brochure ({b.label})
-                    <span className="sr-only">(PDF, opens in a new tab)</span>
-                  </a>
-                ))
-              ) : (
-                // Placeholder until Genomics provides the brochure
-                <span
-                  aria-disabled="true"
-                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-dashed border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-400"
-                >
-                  <FiBookOpen aria-hidden />
-                  View brochure
-                  <span className="rounded-full bg-mist px-2 py-0.5 text-xs font-medium text-gray-500">Coming soon</span>
-                </span>
-              )}
-            </div>
-
-            <p className="mt-6 text-sm leading-relaxed text-gray-500">
-              Genetic screening shows your genetic predisposition. It is not a medical diagnosis.
-              Please discuss your results with your doctor before making any health or medication
-              decisions.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* What's in your report — dark contrast section */}
-      <section className="relative overflow-hidden bg-night py-24 text-white">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-[1fr_1.4fr]">
-          <Image
-            src={product.image}
-            alt={`${product.name} sample report cover`}
-            width={480}
-            height={679}
-            className="mx-auto w-52 -rotate-3 rounded-sm shadow-2xl md:w-64"
-          />
           <div>
-            <h2 className="font-display text-5xl font-semibold">What&apos;s in your report</h2>
-            <ul data-ticks className="mt-8 space-y-4">
-              {product.includes.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-lg text-white/85">
-                  <FiCheck className="mt-1.5 shrink-0 text-gold" aria-hidden />
+            <p className="pd-kicker is-dark">What you get</p>
+            <h2 id="pd-inside-h" className="pd-h2">
+              Inside your report
+            </h2>
+            <ol className="pd-list">
+              {product.includes.map((item, i) => (
+                <li key={item}>
+                  <span className="pd-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {item}
                 </li>
               ))}
-            </ul>
-            <Link
-              href={`/sample-reports/#${product.sampleReportId}`}
-              className="mt-10 inline-block font-semibold text-gold underline underline-offset-4"
-            >
-              Look inside the sample report
+            </ol>
+            <Link href={reportHref} className="pd-more">
+              Look inside the sample report <FiArrowRight aria-hidden />
             </Link>
           </div>
         </div>
       </section>
 
-      <HowItWorks />
       {hasVideos && <VideoTestimonials product={product.id} />}
       {quotes.length > 0 && <Testimonials ids={quotes.map((q) => q.id)} flush={hasVideos} />}
 
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-5xl font-semibold text-ink">You may also like</h2>
-          <div data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
-            {others.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProductMore id={product.id} />
 
       <CtaBand />
     </>

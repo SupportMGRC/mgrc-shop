@@ -1,101 +1,74 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
-import { FiCheck } from "react-icons/fi";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
-import { media } from "@/lib/media";
+import { FiArrowRight } from "react-icons/fi";
 import { whatsappLink } from "@/lib/site";
-import GoldGlow from "@/components/GoldGlow";
+import HeroVideo from "@/components/home/HeroVideo";
 
-const trustPoints = [
-  "22 years in genomics, listed on Bursa Malaysia",
-  "Simple cheek swab, collected at home",
-  "Reports in English and 中文",
+// Short proof points under the headline (gold number + small caption)
+const stats = [
+  { value: "22", label: "Years in genomics" },
+  { value: "249", label: "Traits in ORIGENE" },
+  { value: "21", label: "Days to your report" },
 ];
 
 export default function Hero() {
-  const hasPhoto = Boolean(media.hero);
-
   return (
-    <section className="relative overflow-hidden bg-night text-white">
-      {/* When a hero photo is set, it fills the background behind the text */}
-      {hasPhoto && (
-        <>
-          <Image src={media.hero!} alt="" fill priority className="object-cover" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/10" aria-hidden />
-        </>
-      )}
-      <GoldGlow />
+    <section className="hero-first-screen relative isolate flex items-center overflow-hidden bg-night text-white">
+      <HeroVideo />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pt-16 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-28 md:pb-28">
-        <div>
-          <p className="enter font-semibold tracking-wide text-gold" style={{ "--d": "0ms" } as CSSProperties}>Malaysian Genomics Resource Centre</p>
-          <h1 style={{ "--d": "100ms" } as CSSProperties} className="enter mt-5 font-display text-5xl leading-[1.02] font-semibold md:text-[5.25rem]">
-            Your DNA has a story. Read it.
+      {/* Dark gradient so white text stays readable over the bright footage */}
+      <div className="absolute inset-0 bg-night/65 md:bg-transparent md:bg-gradient-to-r md:from-night/90 md:via-night/60 md:to-night/5" aria-hidden />
+      {/* Bottom fades to solid dark, so it flows straight into the dark "Why MGRC" section */}
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-night via-night/60 to-transparent" aria-hidden />
+
+      <div className="hero-inner relative mx-auto w-full max-w-6xl px-4 pt-28 pb-12 md:pt-32 md:pb-16">
+        <div className="max-w-3xl">
+          <h1
+            style={{ "--d": "100ms" } as CSSProperties}
+            className="enter font-display text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-6xl md:text-[4rem]"
+          >
+            Your DNA has a story.
+            <span className="block text-gold">Read it.</span>
           </h1>
-          <p style={{ "--d": "220ms" } as CSSProperties} className="enter mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-            Genetic screening for you and your loved ones, supporting wellness and more informed medication
-            choices. Collect your sample at home, and our lab turns it into an easy-to-understand, personalised
-            report.
+
+          <p style={{ "--d": "220ms" } as CSSProperties} className="enter mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+            DNA tests built on Asian population data, for adults, kids and medication response. A simple cheek
+            swab at home, no clinic visit, and an easy-to-read report in English or 中文.
           </p>
 
-          <div style={{ "--d": "340ms" } as CSSProperties} className="enter mt-10 flex flex-wrap gap-3">
-            <a
-              href="#tests"
-              className="rounded-full bg-gold px-8 py-4 font-semibold text-ink transition-colors hover:bg-[#ffbb52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          <dl
+            style={{ "--d": "320ms" } as CSSProperties}
+            className="enter mt-8 grid max-w-lg grid-cols-3 gap-x-8 gap-y-6"
+          >
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-3xl leading-none font-semibold text-gold md:text-4xl">{s.value}</dd>
+                <dd className="mt-2 text-xs tracking-wide text-white/70 uppercase">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div style={{ "--d": "440ms" } as CSSProperties} className="hero-cta enter mt-8 flex flex-wrap gap-3 md:mt-10">
+            <Link
+              href="/products/"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink md:px-8 md:py-4 transition-colors hover:bg-[#ffbb52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              Find your test
-            </a>
+              Shop DNA tests
+              <FiArrowRight aria-hidden />
+            </Link>
             <a
               href={whatsappLink("Hi MGRC, I'd like to know which genetic test suits me.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-8 py-4 font-semibold text-white transition-colors hover:border-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-night/30 px-7 py-3.5 font-semibold text-white md:px-8 md:py-4 backdrop-blur-sm transition-colors hover:border-white"
             >
               <FaWhatsapp className="text-lg text-[#25D366]" aria-hidden />
-              Ask us on WhatsApp
+              Ask on WhatsApp
             </a>
           </div>
-
-          <ul style={{ "--d": "460ms" } as CSSProperties} className="enter mt-12 space-y-2.5 text-sm text-white/70">
-            {trustPoints.map((point) => (
-              <li key={point} className="flex items-center gap-2.5">
-                <FiCheck className="shrink-0 text-gold" aria-hidden />
-                {point}
-              </li>
-            ))}
-          </ul>
         </div>
-
-        {/* Without a photo: the three real reports, presented like a product shot */}
-        {!hasPhoto && (
-          <div className="relative mx-auto h-[20rem] w-full max-w-md sm:h-[25rem]" aria-hidden>
-            <Image
-              src="/images/reports/dtect-pgx-cover.jpg"
-              alt=""
-              width={480}
-              height={679}
-              style={{ "--d": "380ms" } as CSSProperties}
-              className="enter-cover absolute top-14 left-2 w-40 -rotate-[8deg] rounded-sm shadow-[0_30px_60px_rgba(0,0,0,0.55)] sm:left-0 sm:w-52"
-            />
-            <Image
-              src="/images/reports/littlegeneius-cover.jpg"
-              alt=""
-              width={480}
-              height={679}
-              style={{ "--d": "500ms" } as CSSProperties}
-              className="enter-cover absolute top-14 right-2 w-40 rotate-[8deg] rounded-sm shadow-[0_30px_60px_rgba(0,0,0,0.55)] sm:right-0 sm:w-52"
-            />
-            <Image
-              src="/images/reports/origene-cover.jpg"
-              alt=""
-              width={480}
-              height={679}
-              priority
-              style={{ "--d": "620ms" } as CSSProperties}
-              className="enter-cover absolute top-0 left-1/2 z-10 w-44 -translate-x-1/2 rounded-sm shadow-[0_40px_80px_rgba(0,0,0,0.6)] sm:w-60"
-            />
-          </div>
-        )}
       </div>
     </section>
   );

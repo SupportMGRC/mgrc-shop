@@ -96,6 +96,7 @@ export type VideoTestimonial = {
   src: string;
   poster: string;
   duration: string; // shown on the card, e.g. "3:20"
+  by?: string; // who is speaking (homepage strip caption)
 };
 
 export const videoTestimonials: VideoTestimonial[] = [
@@ -103,14 +104,16 @@ export const videoTestimonials: VideoTestimonial[] = [
     product: "littlegeneius",
     title: "Parent testimonial",
     src: "/videos/littlegeneius-testimonial-1.mp4",
-    poster: "/videos/littlegeneius-testimonial-1.jpg",
+    poster: "/videos/littlegeneius-testimonial-1-thumb.jpg",
     duration: "3:20",
+    by: "Dr Andy, medical doctor and father",
   },
   {
     product: "littlegeneius",
     title: "Parent testimonial",
     src: "/videos/littlegeneius-testimonial-2.mp4",
-    poster: "/videos/littlegeneius-testimonial-2.jpg",
+    poster: "/videos/littlegeneius-testimonial-2-thumb-v2.jpg",
     duration: "4:45",
+    by: "Teddy, father of two",
   },
 ];

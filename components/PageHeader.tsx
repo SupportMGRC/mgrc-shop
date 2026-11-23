@@ -1,25 +1,41 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { FiChevronRight } from "react-icons/fi";
-import GoldGlow from "@/components/GoldGlow";
 
 type Crumb = { href: string; label: string };
 
-// Dark title banner used at the top of every inner page
+// Dark title banner used at the top of every inner page, over a wide DNA banner image
+// (public/images/page-header-dna.jpg, 2400×800, dark on the left where the text sits).
+// Pass `image` to use a different banner on one page.
+const DEFAULT_IMAGE = "/images/page-header-dna.jpg";
 export default function PageHeader({
   title,
   intro,
   crumbs = [],
   badge,
+  image = DEFAULT_IMAGE,
+  imagePosition = "right center",
 }: {
   title: string;
   intro?: string;
   crumbs?: Crumb[];
   badge?: string; // small gold label under the intro, e.g. "New"
+  image?: string; // background photo
+  imagePosition?: string; // CSS object-position, e.g. "center 30%"
 }) {
   return (
-    <section className="relative overflow-hidden border-b-4 border-gold bg-night text-white">
-      <GoldGlow />
+    <section className="relative isolate overflow-hidden border-b-4 border-gold bg-night text-white">
+      <Image
+        src={image}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover"
+        style={{ objectPosition: imagePosition }}
+      />
+      <div className="page-header-shade absolute inset-0 -z-10" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 md:pt-16 md:pb-20">
         <nav aria-label="Breadcrumb" className="enter">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-white/50">

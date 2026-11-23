@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -21,6 +22,39 @@ const PRODUCTS = [
   { id: "origene", tag: "For you" },
   { id: "littlegeneius", tag: "For your child" },
 ];
+
+const num = (s: string) => Number(s.replace(/[^\d]/g, ""));
+const RM = (n: number) => `RM${n.toLocaleString("en-MY")}`;
+
+// Live countdown to the promo end (from lib/promo.ts, so a new promo needs no change here).
+function Countdown({ end }: { end: string }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const left = Math.max(0, Date.parse(end) - now);
+  const parts = [
+    { n: Math.floor(left / 86400000), l: "Days" },
+    { n: Math.floor(left / 3600000) % 24, l: "Hrs" },
+    { n: Math.floor(left / 60000) % 60, l: "Mins" },
+    { n: Math.floor(left / 1000) % 60, l: "Secs" },
+  ];
+  const days = parts[0].n;
+  return (
+    <div className="pp-count">
+      <p className="sr-only">
+        {days > 0 ? `Ends in ${days} ${days === 1 ? "day" : "days"}` : "Ends today"}
+      </p>
+      {parts.map((x) => (
+        <span key={x.l} className="pp-unit" aria-hidden="true">
+          <b>{String(x.n).padStart(2, "0")}</b>
+          <small>{x.l}</small>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 const storageKey = (id: string) => `mgrc-promo-closed:${id}`;
 
@@ -124,7 +158,7 @@ export default function PromoPopup() {
         <Sparkle className="bottom-24 left-8 w-3 sm:bottom-[120px] sm:left-[70px] sm:w-3.5" style={{ animationDelay: "1.9s" }} />
         <Sparkle className="right-8 bottom-32 w-3 sm:right-[84px] sm:bottom-[150px] sm:w-4" style={{ animationDelay: "1.1s" }} />
 
-        <div className="relative flex flex-col items-center gap-3 rounded-[14px] border border-[#C9A55C] px-4 pt-7 pb-5 text-center sm:gap-4 sm:px-10 sm:pt-9 sm:pb-7">
+        <div className="relative flex flex-col items-center gap-3 rounded-[14px] border border-[#C9A55C]/60 px-4 pt-7 pb-5 text-center sm:gap-4 sm:px-10 sm:pt-9 sm:pb-7">
           <button
             ref={closeRef}
             type="button"
@@ -143,36 +177,48 @@ export default function PromoPopup() {
             <p className="font-display text-[26px] font-semibold tracking-wide text-[#f2ede4] sm:text-[34px]">{p.popup.subtitle}</p>
           </div>
 
-          <div className="mt-1 grid w-full gap-3 text-left sm:grid-cols-2 sm:gap-4">
+          <Countdown end={p.end} />
+
+          <div className="mt-1 grid w-full gap-3 text-left sm:grid-cols-2">
             {PRODUCTS.map(({ id, tag }, i) => {
               const product = getProduct(id);
               const from = promoFromPrice(id);
               const buy2 = buy2Rows(id)[0];
               if (!product || !from) return null;
-              const normalFrom = `RM${Math.min(...product.packages.map((pkg) => Number(pkg.price.replace(/[^\d]/g, ""))))}`;
+              const now = num(from);
+              const was = Math.min(...product.packages.map((pkg) => num(pkg.price)));
               return (
-                <div
-                  key={id}
-                  className="promo-up flex flex-col gap-1.5 rounded-[14px] bg-white p-4 text-ink shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:p-[18px]"
-                  style={{ animationDelay: `${350 + i * 150}ms` }}
-                >
-                  <span className="self-start rounded-md bg-[#C9A55C] px-2.5 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">{tag}</span>
-                  <p className="font-display text-[26px] leading-tight font-semibold">{product.name}</p>
-                  {product.coverage && <p className="text-xs text-gray-600">{product.coverage}</p>}
-                  <div className="mt-1 flex items-end justify-between gap-3">
-                    <p className="flex flex-col">
-                      <span className="text-[11px] font-semibold tracking-wide text-gray-600 uppercase">Single from</span>
-                      <span className="text-2xl font-bold">{from}</span>
-                      <s className="text-[13px] text-gray-600"><span className="sr-only">Was </span>{normalFrom}</s>
-                    </p>
-                    {buy2 && (
-                      <p className="flex flex-col items-end">
-                        <span className="text-[11px] font-semibold tracking-wide text-gray-600 uppercase">Buy 2 from</span>
-                        <span className="text-2xl font-bold">{buy2.price}</span>
-                        <s className="text-[13px] text-gray-600"><span className="sr-only">Was </span>{buy2.was}</s>
-                      </p>
-                    )}
+                <div key={id} className="promo-up pp-card" style={{ animationDelay: `${350 + i * 150}ms` }}>
+                  <div className="flex items-start gap-3">
+                    <Image src={product.image} alt="" width={480} height={679} className="pp-cover" />
+                    <div className="min-w-0">
+                      <span className="pp-tag">{tag}</span>
+                      <p className="mt-1.5 font-display text-[22px] leading-tight font-semibold text-white">{product.name}</p>
+                      {product.coverage && <p className="text-xs text-[#a59e92]">{product.coverage}</p>}
+                    </div>
                   </div>
+                  <p className="mt-auto flex flex-wrap items-center gap-2 pt-4 text-[13px]">
+                    <s className="text-[#8c857a]">
+                      <span className="sr-only">Was </span>
+                      {RM(was)}
+                    </s>
+                    <span className="pp-save">Save {RM(was - now)}</span>
+                  </p>
+                  <p className="pp-price">
+                    <span className="pp-from">from</span>
+                    <span className="pp-cur">RM</span>
+                    {now.toLocaleString("en-MY")}
+                  </p>
+                  {buy2 && (
+                    <p className="pp-buy2">
+                      <span>Buy 2</span>
+                      <b>{RM(num(buy2.price))}</b>
+                      <s>
+                        <span className="sr-only">Was </span>
+                        {RM(num(buy2.was))}
+                      </s>
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -185,7 +231,7 @@ export default function PromoPopup() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={close}
-            className="promo-pulse inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-gold text-[17px] font-semibold text-ink hover:bg-[#e39a2a]"
+            className="promo-pulse pp-btn"
           >
             <FaWhatsapp aria-hidden />
             Claim via WhatsApp
@@ -193,7 +239,7 @@ export default function PromoPopup() {
           <Link href="/products/#pricing" onClick={close} className="p-1.5 text-sm text-[#e9e4da] underline underline-offset-4 hover:text-gold">
             See all promo prices
           </Link>
-          <p className="text-[11px] tracking-[0.12em] text-[#b8b1a5] uppercase sm:text-[13px]">Offer ends {p.endLabel}</p>
+          <p className="text-[11px] tracking-[0.12em] text-[#8c857a] uppercase">Offer ends {p.endLabel}</p>
         </div>
       </div>
     </div>
