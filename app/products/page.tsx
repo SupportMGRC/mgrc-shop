@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import PricingShowcase from "@/components/pricing/PricingShowcase";
-import CtaBand from "@/components/home/CtaBand";
 import Testimonials from "@/components/home/Testimonials";
 import MoreWaysToOrder from "@/components/MoreWaysToOrder";
 
@@ -26,7 +25,6 @@ export default function ProductsPage() {
       <MoreWaysToOrder />
 
       <Testimonials ids={["origene-1", "littlegeneius-2", "pgx-1"]} />
-      <CtaBand />
     </>
   );
 }

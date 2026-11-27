@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <>
       <PageHeader title="Disclaimer" />
-      <section className="py-16">
+      <section className="py-16 max-sm:py-8">
         <div className="mx-auto max-w-3xl space-y-5 px-4 leading-relaxed text-gray-700">
           <p>
             Our DNA test provides information about selected genetic variants that may be associated with certain health

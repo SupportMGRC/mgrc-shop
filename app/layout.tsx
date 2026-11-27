@@ -5,8 +5,8 @@ import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
-import PromoBar from "@/components/promo/PromoBar";
 import PromoPopup from "@/components/promo/PromoPopup";
+import FloatingChat from "@/components/FloatingChat";
 import { promoScript } from "@/lib/promo";
 import ShopChrome from "@/components/ShopChrome";
 
@@ -46,7 +46,6 @@ export default function RootLayout({
         className={`${generalSans.variable} flex min-h-screen flex-col antialiased`}
       >
         <ShopChrome>
-          <PromoBar />
           <TopBar />
           <Header />
         </ShopChrome>
@@ -58,6 +57,7 @@ export default function RootLayout({
         <Motion />
         <ShopChrome>
           <PromoPopup />
+          <FloatingChat />
         </ShopChrome>
       </body>
     </html>

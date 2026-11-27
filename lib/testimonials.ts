@@ -116,4 +116,12 @@ export const videoTestimonials: VideoTestimonial[] = [
     duration: "4:45",
     by: "Teddy, father of two",
   },
+  {
+    product: "littlegeneius",
+    title: "Parent testimonial",
+    src: "/videos/littlegeneius-testimonial-3.mp4",
+    poster: "/videos/littlegeneius-testimonial-3-thumb-v2.jpg",
+    duration: "4:08",
+    by: "Dr Lee, mother of two",
+  },
 ];

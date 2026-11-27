@@ -97,9 +97,9 @@ export default function ProfileSlider({
   };
 
   return (
-    <section aria-labelledby={titleId} className={`relative overflow-hidden bg-night text-white ${flush ? "pt-4 pb-20 md:pb-28" : "py-20 md:py-28"}`}>
+    <section aria-labelledby={titleId} className={`relative overflow-hidden bg-night text-white ${flush ? "pt-4 pb-20 max-sm:pb-10 md:pb-28" : "py-20 max-sm:py-12 md:py-28"}`}>
       <div className="mx-auto max-w-6xl px-4">
-        <h2 id={titleId} className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] md:text-5xl">
+        <h2 id={titleId} className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] max-sm:text-[1.6rem] md:text-5xl">
           <span className="text-gold">{shortName}.</span> <span className="text-white/55">{tagline}</span>
         </h2>
       </div>
@@ -107,7 +107,7 @@ export default function ProfileSlider({
       {/* The rail: starts near the left edge of the screen, runs off the edge on the right */}
       <ul
         ref={railRef}
-        className="profile-rail mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 md:mt-12"
+        className="profile-rail mt-10 max-sm:mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 md:mt-12"
         aria-label={`${shortName} profiles`}
       >
         {/* Intro card: the report itself */}
@@ -116,9 +116,9 @@ export default function ProfileSlider({
             href={`/products/${productId}/`}
             className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-gold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <div className="p-7 md:p-8">
+            <div className="p-7 max-sm:p-5 md:p-8">
               <p className="text-xs font-semibold tracking-[0.14em] uppercase opacity-70">{productName} report</p>
-              <p className="mt-3 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em]">{coverage}.</p>
+              <p className="mt-3 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] max-sm:mt-2 max-sm:text-2xl">{coverage}.</p>
               <p className="mt-3 text-sm leading-relaxed text-ink/75">{introNote}</p>
             </div>
             <div className="relative mt-auto flex flex-1 items-end justify-center overflow-hidden bg-night/90 pt-8">
@@ -128,7 +128,7 @@ export default function ProfileSlider({
                 width={480}
                 height={679}
                 sizes="220px"
-                className="w-[58%] translate-y-6 rounded-sm shadow-[0_30px_60px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:translate-y-3"
+                className="w-[58%] max-sm:w-[46%] translate-y-6 rounded-sm shadow-[0_30px_60px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:translate-y-3"
               />
               <span className="absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-transform group-hover:scale-110">
                 <FiArrowUpRight className="h-5 w-5" aria-hidden />
@@ -149,10 +149,10 @@ export default function ProfileSlider({
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" aria-hidden />
-              <div className="relative p-6">
-                <h3 className="font-display text-2xl leading-tight font-semibold">{p.title}</h3>
+              <div className="relative p-6 max-sm:p-5">
+                <h3 className="font-display text-2xl leading-tight font-semibold max-sm:text-xl">{p.title}</h3>
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/85">{shortText(p)}</p>
-                <div className="mt-5 grid grid-cols-2 gap-2">
+                <div className="mt-5 max-sm:mt-4 grid grid-cols-2 gap-2">
                   <Link
                     href={`/products/${p.product}/${p.slug}/`}
                     className="rounded-full bg-white px-3 py-2.5 text-center text-sm font-semibold text-ink transition-colors hover:bg-gold"
@@ -175,7 +175,7 @@ export default function ProfileSlider({
       </ul>
 
       {/* ‹ › */}
-      <div className="mx-auto mt-4 flex max-w-6xl items-center justify-end gap-6 px-4">
+      <div className="mx-auto mt-4 flex max-w-6xl items-center justify-end gap-6 px-4 max-sm:hidden">
         <div className="flex gap-3">
           <button
             type="button"

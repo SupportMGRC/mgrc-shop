@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiArrowRight, FiRotateCcw, FiSend } from "react-icons/fi";
+import { FiArrowRight, FiRotateCcw, FiSend, FiX } from "react-icons/fi";
 import { getProduct } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 
@@ -32,7 +32,8 @@ const OPENING = [
 
 let uid = 1;
 
-export default function FinaleChat({ active }: { active: boolean }) {
+// `onClose`: shows a × in the header (used by the floating chat on inner pages, components/FloatingChat.tsx)
+export default function FinaleChat({ active, onClose }: { active: boolean; onClose?: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [ready, setReady] = useState(false); // quick replies usable
@@ -130,6 +131,16 @@ export default function FinaleChat({ active }: { active: boolean }) {
         >
           <FiRotateCcw aria-hidden />
         </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close chat"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+          >
+            <FiX aria-hidden />
+          </button>
+        )}
       </div>
 
       {/* Messages */}

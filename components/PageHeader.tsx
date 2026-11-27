@@ -25,7 +25,7 @@ export default function PageHeader({
   imagePosition?: string; // CSS object-position, e.g. "center 30%"
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b-4 border-gold bg-night text-white">
+    <section className="page-header relative isolate overflow-hidden border-b-4 border-gold bg-night text-white">
       <Image
         src={image}
         alt=""

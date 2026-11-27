@@ -137,7 +137,7 @@ export function TestCard({ p, tier, promoOn, dark }: { p: Product; tier: Tier; p
   const order = `Hi MGRC, I'd like to order ${p.name} (${tier}${q.buy2 ? ", Buy 2" : ""}${onPromo && activePromo ? `, ${activePromo.name}` : ""}).`;
 
   return (
-    <article className={`pr-card${dark ? " is-dark" : ""}`} aria-labelledby={`${uid}-n`}>
+    <article className={`pr-card${dark ? " is-dark" : ""}${more ? " is-more" : ""}`} aria-labelledby={`${uid}-n`}>
       <div className="pr-panel">
         <div className="pr-head">
           <span className="pr-name">
@@ -206,6 +206,9 @@ export function TestCard({ p, tier, promoOn, dark }: { p: Product; tier: Tier; p
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 3.5v9M3.5 8h9" />
           </svg>
+          <span className="pr-plus-label" aria-hidden="true">
+            {more ? "Show less" : "See all details"}
+          </span>
         </button>
         <span className="pr-rule" aria-hidden="true" />
       </div>
