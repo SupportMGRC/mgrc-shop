@@ -8,7 +8,6 @@ import ProductMore from "@/components/product/ProductMore";
 import ProfileSlider from "@/components/home/ProfileSlider";
 import Testimonials from "@/components/home/Testimonials";
 import VideoTestimonials from "@/components/VideoTestimonials";
-import CtaBand from "@/components/home/CtaBand";
 import { videoTestimonials, testimonials } from "@/lib/testimonials";
 import { products, getProduct } from "@/lib/products";
 import { liveProfiles } from "@/lib/profiles";
@@ -100,7 +99,6 @@ export default async function ProductPage({ params }: Props) {
 
       <ProductMore id={product.id} />
 
-      <CtaBand />
     </>
   );
 }

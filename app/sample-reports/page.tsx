@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ReportCard from "@/components/ReportCard";
-import CtaBand from "@/components/home/CtaBand";
 import { sampleReports } from "@/lib/reports";
 
 export const metadata: Metadata = {
@@ -17,15 +16,14 @@ export default function SampleReportsPage() {
         intro="See what your report will look like before you order. These are sample report layouts with example results, marked “Sample Report”."
       />
 
-      <section className="py-20">
-        <div data-stagger className="mx-auto max-w-5xl space-y-8 px-4">
+      <section className="py-20 max-sm:py-8">
+        <div data-stagger className="mx-auto max-w-5xl space-y-8 px-4 max-sm:space-y-4">
           {sampleReports.map((report) => (
             <ReportCard key={report.id} report={report} />
           ))}
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

@@ -230,49 +230,10 @@ button.bg-gold.rounded-full:hover {
 html:not(.promo-on) .promo-only { display: none !important; }
 html.promo-on .promo-off { display: none !important; }
 
-/* Promo popup (components/promo/PromoPopup.tsx) */
+/* Promo popup (components/promo/PromoPopup.tsx) — styles under "Promo popup v2" further down */
 @keyframes promo-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes promo-pop { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
-@keyframes promo-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes promo-glow {
-  0%, 100% { transform: translate(-8%, -6%) scale(1); }
-  50% { transform: translate(8%, 6%) scale(1.15); }
-}
-@keyframes promo-float {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-14px) rotate(var(--r, 0deg)); }
-}
-@keyframes promo-twinkle {
-  0%, 100% { opacity: 0.15; transform: scale(0.6); }
-  50% { opacity: 1; transform: scale(1); }
-}
-@keyframes promo-shine { 0% { background-position: -200% 0; } 60%, 100% { background-position: 200% 0; } }
-@keyframes promo-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(242 169 59 / 0.55); }
-  50% { box-shadow: 0 0 0 10px rgb(242 169 59 / 0); }
-}
-@keyframes promo-spin { to { transform: rotate(360deg); } }
-
 .promo-backdrop { animation: promo-fade 0.3s ease-out both; }
-.promo-pop { animation: promo-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.promo-up { animation: promo-up 0.5s ease-out both; }
-.promo-glow { animation: promo-glow 9s ease-in-out infinite; }
-.promo-float { transform: rotate(var(--r, 0deg)); animation: promo-float 7s ease-in-out infinite; }
-.promo-twinkle { animation: promo-twinkle 2.6s ease-in-out infinite; }
-.promo-ring { animation: promo-spin 40s linear infinite; }
-.promo-pulse { animation: promo-pulse 2.2s ease-out 1s 4; }
-.promo-shine {
-  color: #c9a55c;
-  background: linear-gradient(100deg, #c9a55c 20%, #fff3d1 45%, #c9a55c 70%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: promo-shine 4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .promo-shine { background: none; -webkit-text-fill-color: #c9a55c; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
@@ -288,12 +249,11 @@ html.promo-on .promo-off { display: none !important; }
 }
 
 /* Homepage first screen: the hero fills the window below the bars above the header
-   (promo bar + "Visit mgrc.com.my" bar). The header itself floats over the hero.
-   Heights: top bars 32px, plus the promo bar while it's running (64px phone / 40px desktop).
+   (components/TopBar.tsx). The header itself floats over the hero.
+   Height: 40px while a promo is running; no bar otherwise.
    min-height, so content is never cut off. */
-:root { --top-bars: 33px; }
-html.promo-on { --top-bars: 97px; }
-@media (min-width: 640px) { html.promo-on { --top-bars: 73px; } }
+:root { --top-bars: 0px; }
+html.promo-on { --top-bars: 40px; }
 .hero-first-screen {
   min-height: max(34rem, calc(100svh - var(--top-bars)));
 }
@@ -432,14 +392,6 @@ html.promo-on { --top-bars: 97px; }
 .typing-dot:nth-child(3) { animation-delay: 0.3s; }
 @keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chat-bubble, .typing-dot { animation: none; } .chat-press, .chat-replay { transition: none; transform: none !important; } }
-
-/* Inner-page closing section (components/home/CtaBand.tsx): darker on the text side */
-.cta-shade {
-  background:
-    linear-gradient(90deg, rgba(26, 24, 22, 0.85) 0%, rgba(26, 24, 22, 0.55) 55%, rgba(26, 24, 22, 0.35) 100%),
-    linear-gradient(180deg, rgba(26, 24, 22, 0.5) 0%, transparent 30%, transparent 70%, rgba(26, 24, 22, 0.6) 100%);
-}
-@media (max-width: 767px) { .cta-shade { background: rgba(26, 24, 22, 0.72); } }
 
 /* Inner page title banner (components/PageHeader.tsx): photo darkened on the text side */
 /* The banner image is already dark on the left; this only helps text on phones,
@@ -833,27 +785,6 @@ html.promo-on { --top-bars: 97px; }
 @media (max-width: 980px) { .pr-cards.is-two { grid-template-columns: minmax(0, 520px); } }
 @media (prefers-reduced-motion: reduce) { .pd-aurora span { animation: none; } .pd-inside-cover img { transition: none; } }
 
-/* Promo popup cards (refresh Nov 2026): dark glass, like the pricing cards */
-.pp-card { display: flex; flex-direction: column; padding: 16px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 30px -18px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.pp-cover { width: 42px; height: auto; flex: none; border-radius: 2px; box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.7); }
-.pp-tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: rgba(242, 169, 59, 0.14); color: #f2c26f; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.pp-save { padding: 2px 8px; border-radius: 99px; background: rgba(242, 169, 59, 0.16); color: #f2a93b; font-size: 12px; font-weight: 700; }
-.pp-price { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; color: #fff; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.pp-from { margin-right: 4px; color: #8c857a; font-size: 13px; font-weight: 500; letter-spacing: 0; }
-.pp-cur { font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.pp-buy2 { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: #c9c3b9; font-size: 13px; }
-.pp-buy2 span { padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: #e9e4da; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.pp-buy2 b { color: #fff; font-weight: 700; }
-.pp-buy2 s { color: #8c857a; }
-.pp-count { display: flex; gap: 8px; }
-.pp-unit { display: flex; min-width: 54px; flex-direction: column; align-items: center; padding: 7px 6px 5px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(201, 165, 92, 0.3); }
-.pp-unit b { color: #fff; font-size: 20px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.pp-unit small { color: #a59e92; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.pp-btn { display: inline-flex; height: 54px; width: 100%; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; background: linear-gradient(180deg, #f8bf62, #e39a2a); color: #171512; font-size: 17px; font-weight: 650; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 28px -12px rgba(242, 169, 59, 0.7); transition: transform 160ms ease, box-shadow 220ms ease; }
-.pp-btn:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 16px 34px -12px rgba(242, 169, 59, 0.85); }
-.pp-btn:active { transform: scale(0.97); }
-.pp-btn:focus-visible { outline: 2px solid #f2a93b; outline-offset: 3px; }
-@media (max-width: 480px) { .pp-price { font-size: 34px; } .pp-unit { min-width: 48px; } }
 
 /* ───────────────────────── Landing page (/landing/) ─────────────────────────
    One full screen, light mode. Layout idea: "Fastshot" (PrettySites), recoloured for MGRC. */
@@ -1049,4 +980,310 @@ html.promo-on { --top-bars: 97px; }
   .pr-title { font-size: 3rem; }
   .pr-title.is-sm { font-size: 2.4rem; }
   .pr-card .pr-feats { font-size: 13.5px; }
+}
+
+/* Promo popup v2 — light split card (components/promo/PromoPopup.tsx).
+   Colours are variables so a future promo can re-theme it in one place.
+   Desktop: centred card, accent panel on the left. Phone: bottom sheet, accent strip on top. */
+.pb-pop {
+  --pb-accent: #f2a93b;      /* left panel */
+  --pb-accent-deep: #d98a17; /* helix lines on the panel */
+  --pb-paper: #fffaf1;       /* card */
+  --pb-ink: #171512;         /* text + button */
+  --pb-muted: #7a7166;
+  --pb-strong: #9a5b0b;      /* prices, eyebrow */
+  --pb-line: rgba(23, 21, 18, 0.1);
+  position: relative; display: grid; width: 100%; max-height: 92vh; overflow-y: auto;
+  border-radius: 22px 22px 0 0; background: var(--pb-paper); color: var(--pb-ink);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  animation: pb-sheet 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes pb-sheet { from { transform: translateY(100%); } to { transform: none; } }
+.pb-close { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; height: 40px; width: 40px; align-items: center; justify-content: center; border-radius: 99px; background: rgba(255, 255, 255, 0.85); color: var(--pb-ink); font-size: 18px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); transition: transform 160ms ease; }
+.pb-close:hover { transform: rotate(90deg); }
+.pb-close:focus-visible { outline: 2px solid var(--pb-ink); outline-offset: 2px; }
+
+.pb-art { position: relative; display: flex; align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; background: var(--pb-accent); color: var(--pb-accent-deep); }
+.pb-helix { opacity: 0.55; }
+.pb-covers { position: relative; height: 92px; width: 96px; flex: none; }
+.pb-cover { position: absolute; width: 58px; height: auto; border-radius: 3px; box-shadow: 0 10px 20px -8px rgba(60, 30, 0, 0.55); }
+.pb-cover-0 { left: 0; top: 4px; transform: rotate(-7deg); }
+.pb-cover-1 { left: 38px; top: 10px; transform: rotate(6deg); }
+.pb-save { position: relative; display: flex; flex-direction: column; color: var(--pb-ink); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.pb-save b { font-size: 30px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+.pb-body { display: flex; flex-direction: column; padding: 18px 20px 20px; }
+.pb-eyebrow { color: var(--pb-strong); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.pb-title { margin-top: 4px; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.pb-sub { margin-top: 2px; color: var(--pb-muted); font-size: 16px; }
+.pb-count { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; color: var(--pb-muted); font-size: 12px; }
+.pb-count b { color: var(--pb-ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pb-count small { margin-left: 1px; color: var(--pb-muted); font-size: 11px; font-weight: 400; }
+.pb-list { margin: 14px 0 16px; border-top: 1px solid var(--pb-line); }
+.pb-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--pb-line); }
+.pb-tag { color: var(--pb-muted); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.pb-name { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.pb-buy2 { margin-top: 2px; color: var(--pb-muted); font-size: 12px; }
+.pb-buy2 b { color: var(--pb-ink); font-weight: 600; }
+.pb-price { display: flex; flex: none; flex-direction: column; align-items: flex-end; }
+.pb-price s { color: var(--pb-muted); font-size: 12px; }
+.pb-price span { color: var(--pb-strong); font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pb-price small { color: var(--pb-muted); font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.pb-btn { display: inline-flex; height: 48px; width: 100%; align-items: center; justify-content: center; gap: 9px; border-radius: 99px; background: var(--pb-ink); color: #fff; font-size: 15px; font-weight: 600; transition: transform 160ms ease, background-color 200ms ease; }
+.pb-btn:hover { background: #33302b; }
+.pb-btn:active { transform: scale(0.98); }
+.pb-btn:focus-visible { outline: 2px solid var(--pb-ink); outline-offset: 3px; }
+.pb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--pb-muted); font-size: 12px; }
+.pb-foot a { color: var(--pb-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pb-foot a:hover { color: var(--pb-strong); }
+
+@media (min-width: 640px) {
+  .pb-pop { max-width: 600px; grid-template-columns: 210px 1fr; border-radius: 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); animation: promo-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .pb-art { flex-direction: column; justify-content: center; gap: 22px; padding: 28px 20px; }
+  .pb-covers { height: 180px; width: 150px; }
+  .pb-cover { width: 100px; }
+  .pb-cover-0 { left: 0; top: 0; }
+  .pb-cover-1 { left: 48px; top: 26px; }
+  .pb-save { align-items: center; text-align: center; }
+  .pb-save b { font-size: 38px; }
+  .pb-body { padding: 26px 26px 22px; }
+  .pb-title { font-size: 36px; }
+}
+
+/* Promo popup v2 — compact phone sheet (under 640px) */
+@media (max-width: 639px) {
+  .pb-pop { border-radius: 18px 18px 0 0; }
+  .pb-close { top: 8px; right: 8px; height: 34px; width: 34px; font-size: 16px; }
+  .pb-art { gap: 12px; padding: 10px 16px; }
+  .pb-covers { height: 56px; width: 62px; }
+  .pb-cover { width: 36px; }
+  .pb-cover-0 { top: 2px; }
+  .pb-cover-1 { left: 24px; top: 6px; }
+  .pb-save { flex-direction: row; align-items: baseline; gap: 6px; font-size: 11px; }
+  .pb-save b { font-size: 22px; }
+  .pb-body { padding: 12px 16px 14px; }
+  .pb-eyebrow { font-size: 10px; }
+  .pb-title { margin-top: 2px; font-size: 22px; }
+  .pb-sub { display: inline; margin-left: 6px; font-size: 13px; }
+  #promo-title { display: flex; align-items: baseline; flex-wrap: wrap; }
+  .pb-count { margin-top: 6px; font-size: 11px; }
+  .pb-count b { font-size: 13px; }
+  .pb-list { margin: 10px 0 12px; }
+  .pb-list li { padding: 8px 0; }
+  .pb-tag { font-size: 9.5px; }
+  .pb-name { font-size: 15px; }
+  .pb-buy2 { font-size: 11px; margin-top: 0; }
+  .pb-price s { font-size: 11px; }
+  .pb-price span { font-size: 18px; }
+  .pb-btn { height: 44px; font-size: 14px; }
+  .pb-foot { margin-top: 8px; font-size: 11px; }
+}
+
+/* Top bar (components/TopBar.tsx) — promo announcement, only while a promo is running */
+.topbar { display: flex; height: 40px; align-items: center; justify-content: center; padding: 0 1rem; background: #f2a93b; color: #171512; font-size: 13px; }
+.topbar-promo { display: flex; min-width: 0; align-items: center; gap: 12px; white-space: nowrap; }
+.topbar-tag { padding: 3px 9px; border-radius: 99px; background: #171512; color: #f2a93b; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.topbar-msg { display: none; overflow: hidden; text-overflow: ellipsis; }
+.topbar-end { color: rgba(23, 21, 18, 0.7); }
+.topbar-cta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.topbar-cta svg { transition: transform 200ms ease; }
+.topbar-cta:hover svg { transform: translateX(3px); }
+@media (min-width: 1024px) { .topbar-msg { display: inline; } }
+@media (max-width: 639px) {
+  .topbar-promo { gap: 8px; font-size: 12px; }
+  .topbar-tag { font-size: 10px; padding: 2px 8px; }
+}
+
+/* Our Products on phones (Nov 2026): shorter cards and sections, so there's less scrolling.
+   (Other pages: see "Phones: compact layout" below.)
+   Desktop is unchanged. On a test card, features 4–6, the brochure links and "what the report
+   includes" sit behind "See all details" (the + button). */
+.pr-plus-label { display: none; }
+@media (max-width: 640px) {
+
+  .pr-section { padding-top: 2.25rem; }
+  .pr-section.is-bundles { padding-bottom: 3rem; }
+  .pr-top { gap: 0.85rem; }
+  .pr-title { font-size: 2.4rem; }
+  .pr-title.is-sm { font-size: 2rem; }
+  .pr-switches { gap: 0.4rem; margin-bottom: 0; }
+  .pr-seg { padding: 3px; }
+  .pr-seg-pill { top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); }
+  .pr-seg-opt { height: 32px; padding: 0 11px; font-size: 12.5px; }
+  .pr-sub { margin-top: 0.85rem; font-size: 14px; line-height: 1.55; }
+  .pr-cards, .pr-bgrid { margin-top: 1.25rem; }
+
+  .pr-panel { position: relative; padding: 18px; border-radius: 22px; }
+  .pr-name { font-size: 17px; }
+  .pr-audience { font-size: 13px; }
+  .pr-tagline { display: none; }
+  .pr-cover { position: absolute; top: 64px; right: 18px; margin: 0; }
+  .pr-cover-img { width: 40px; }
+  .pr-price-wrap { min-height: 0; margin-top: 12px; padding-right: 52px; }
+  .pr-was { margin-bottom: 4px; font-size: 12.5px; }
+  .pr-price { font-size: 42px; }
+  .pr-per { font-size: 13px; }
+  .pr-note { margin: 6px 0 10px; font-size: 12.5px; }
+  .pr-switch { margin-bottom: 12px; font-size: 12.5px; }
+  .pr-btn { height: 44px; font-size: 14px; }
+  .pr-feats, .pr-extra ul { gap: 9px; padding: 14px 14px 0; }
+  .pr-card .pr-feats, .pr-extra ul { font-size: 13px; }
+  .pr-card:not(.is-more) .pr-feats li:nth-child(n + 4),
+  .pr-card:not(.is-more) .pr-brochure { display: none; }
+  .pr-brochure { margin: 12px 14px 0; font-size: 12.5px; }
+  .pr-more { margin-top: 12px; padding: 0 14px; }
+  .pr-plus { display: inline-flex; align-items: center; width: auto; height: 30px; gap: 6px; padding: 0 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .pr-plus[aria-expanded="true"] { transform: none; }
+  .pr-plus[aria-expanded="true"] svg { transform: rotate(45deg); }
+  .pr-plus svg { transition: transform 240ms var(--ease); }
+  .pr-plus-label { display: inline; }
+  .pr-card > :last-child { margin-bottom: 16px; }
+
+  .pr-bpanel { padding: 18px; border-radius: 22px; }
+  .pr-bname { font-size: 17px; }
+  .pr-bcovers { margin-top: 12px; }
+  .pr-bcovers img { width: 36px; }
+  .pr-lines { margin-top: 12px; font-size: 17px; }
+  .pr-bfoot { padding-top: 16px; }
+  .pr-buy { gap: 10px; }
+  .pr-bcard .pr-price { font-size: 36px; }
+  .pr-bnote { margin-top: 10px; font-size: 12px; }
+  .pr-bcard.is-wide .pr-bpanel { gap: 16px; padding: 18px; }
+  .pr-lines.is-big { margin-top: 10px; font-size: 26px; }
+
+  .mw { padding: 3rem 1rem; }
+  .mw-h { font-size: 2rem; }
+  .mw-lede { margin-top: 0.75rem; font-size: 0.95rem; }
+  .mw-stage { display: none; }
+}
+
+/* Phones: compact layout on every page (Nov 2026). Desktop and tablet are unchanged.
+   Most phone tweaks sit in the components as Tailwind "max-sm:" classes; these are the
+   ones for parts styled here in globals.css. */
+@media (max-width: 640px) {
+  /* inner-page banner (components/PageHeader.tsx) */
+  .page-header > div:last-child { padding-top: 1.5rem; padding-bottom: 2rem; }
+  .page-header h1 { margin-top: 0.75rem; font-size: 2.5rem; }
+  .page-header h1 + p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.55; }
+
+  /* homepage: Why MGRC, video strip, profile sliders */
+  .why-track .why-stage { padding: 3rem 0; }
+  .tstrip-track .tstrip-stage { padding: 3rem 0 1.5rem; }
+  .tstrip-track .tstrip-strip { padding: 1.25rem 1rem; }
+  .tstrip-track .tstrip-card { width: 12rem !important; height: 19.5rem !important; }
+  .profile-card { width: min(72vw, 17rem); height: 24rem; }
+
+  /* product page top (components/product/ProductHero.tsx) */
+  .pd-hero { padding: 1.5rem 1rem 2.5rem; }
+  .pd-wrap { gap: 1.75rem; }
+  .pd-kicker { margin-top: 1.25rem; font-size: 0.75rem; }
+  .pd-h { font-size: 2.6rem; }
+  .pd-tag { margin-top: 0.6rem; font-size: 1.1rem; }
+  .pd-desc { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.55; }
+  .pd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-top: 1.25rem; }
+  .pd-facts > div { padding: 0.6rem 0.75rem; border-radius: 0.8rem; }
+  .pd-facts dt { font-size: 0.72rem; }
+  .pd-facts dd { font-size: 0.85rem; }
+  .pd-links { flex-wrap: nowrap; overflow-x: auto; gap: 0.45rem; margin: 1.1rem -1rem 0; padding: 0 1rem 2px; scrollbar-width: none; }
+  .pd-links::-webkit-scrollbar { display: none; }
+  .pd-links a { flex: none; padding: 0.45rem 0.85rem; font-size: 0.8rem; }
+  .pd-switches { margin-bottom: 12px; }
+  /* the buy card has the package switches at the top: keep its cover in the normal flow */
+  .pd-buy .pr-cover { position: static; gap: 10px; margin-top: 12px; }
+  .pd-buy .pr-cover-img { width: 34px; }
+  .pd-buy .pr-tagline { display: block; font-size: 13px; }
+  .pd-buy .pr-price-wrap { padding-right: 0; }
+  .pd-disclaimer { margin-top: 10px; font-size: 11px; }
+
+  /* product page: Inside your report */
+  .pd-inside { padding: 2.5rem 1rem; }
+  .pd-inside-wrap { gap: 0; }
+  .pd-inside-cover { display: none; }
+  .pd-kicker.is-dark { margin-top: 0; }
+  .pd-h2 { font-size: 1.9rem; }
+  .pd-list { margin-top: 1rem; }
+  .pd-list li { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; padding: 0.6rem 0; font-size: 0.95rem; line-height: 1.45; }
+  .pd-more { margin-top: 1.1rem; font-size: 0.95rem; }
+}
+
+/* Floating chat (components/FloatingChat.tsx): button bottom-right on inner pages, opens the example WhatsApp chat */
+.fchat { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.fchat-btn { position: relative; display: flex; height: 58px; width: 58px; align-items: center; justify-content: center; border-radius: 99px; background: #171512; color: #f2a93b; font-size: 26px; box-shadow: 0 0 0 1px rgba(242, 169, 59, 0.45), 0 12px 30px -8px rgba(0, 0, 0, 0.55); transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); animation: fchat-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both; }
+.fchat-btn:hover { transform: scale(1.06); }
+.fchat-btn:focus-visible { outline: 2px solid #f2a93b; outline-offset: 3px; }
+.fchat-badge { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #e5484d; color: #fff; font-size: 11px; font-weight: 700; box-shadow: 0 0 0 2px #fff; animation: fchat-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.fchat-teaser { position: relative; max-width: 250px; padding: 12px 34px 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: #171512; font-size: 13.5px; line-height: 1.4; text-align: left; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(23, 21, 18, 0.06); animation: fchat-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-origin: 100% 100%; }
+.fchat-teaser b { display: block; font-weight: 600; }
+.fchat-teaser-x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 99px; color: #8c877f; font-size: 13px; }
+.fchat-teaser-x:hover { background: rgba(23, 21, 18, 0.06); color: #171512; }
+.fchat-panel { width: 370px; border-radius: 24px; background: #1a1816; animation: fchat-panel 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 100% 100%; }
+.fchat-panel[hidden] { display: none; }
+.fchat-panel .finale-chat { background: #1a1816; backdrop-filter: none; }
+.fchat-panel .finale-chat-body { height: min(16rem, calc(100svh - 360px)); }
+@keyframes fchat-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes fchat-panel { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .fchat { right: 14px; bottom: 14px; }
+  .fchat-btn { height: 52px; width: 52px; font-size: 23px; }
+  .fchat.is-open .fchat-btn { display: none; }
+  .fchat-panel { position: fixed; inset: auto 0 0 0; width: auto; border-radius: 20px 20px 0 0; animation-name: pb-sheet; }
+  .fchat-panel .finale-chat { border-radius: 20px 20px 0 0; }
+  .fchat-panel .finale-chat-body { height: min(15rem, calc(100svh - 330px)); }
+}
+@media (prefers-reduced-motion: reduce) { .fchat, .fchat-btn, .fchat-badge, .fchat-teaser, .fchat-panel { animation: none; transition: none; } }
+
+/* 404 — "Oh, the tragedy!" (components/notfound/TragedyNotFound.tsx) */
+.nf-t { display: flex; min-height: calc(100svh - 64px); flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px 72px; background: #fff; color: #242421; text-align: center; }
+.nf-t-art { width: min(400px, 86vw); height: auto; }
+.nf-t-h { margin-top: 6px; font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.nf-t-p { max-width: 380px; margin-top: 14px; color: #85857f; font-size: 16px; line-height: 1.5; }
+.nf-t-btns { display: flex; gap: 12px; margin-top: 26px; }
+.nf-t-btn { display: inline-flex; height: 34px; align-items: center; justify-content: center; padding: 0 16px; border-radius: 99px; font-size: 14px; font-weight: 500; transition: background-color 180ms ease, transform 120ms ease; }
+.nf-t-btn:active { transform: scale(0.97); }
+.nf-t-btn:focus-visible { outline: 2px solid #f2a93b; outline-offset: 2px; }
+.nf-t-btn.is-primary { background: #242421; color: #fff; }
+.nf-t-btn.is-primary:hover { background: #3a3a36; }
+.nf-t-btn.is-soft { background: #f3f2ed; color: #242421; }
+.nf-t-btn.is-soft:hover { background: #e9e7df; }
+.nf-t-more { margin-top: 38px; }
+.nf-t-more p { color: #b5b3aa; font-size: 12px; }
+.nf-t-more div { display: flex; justify-content: center; gap: 16px; margin-top: 6px; }
+.nf-t-more a { color: #77766f; font-size: 13px; transition: color 160ms ease; }
+.nf-t-more a:hover { color: #242421; }
+@media (max-width: 1023px) { .nf-t-h { font-size: 38px; } }
+@media (max-width: 640px) {
+  .nf-t { justify-content: flex-start; padding: 28px 24px 56px; }
+  .nf-t-art { width: min(290px, 82vw); }
+  .nf-t-h { font-size: 26px; }
+  .nf-t-p { max-width: 280px; margin-top: 10px; font-size: 14px; }
+  .nf-t-btns { width: 100%; max-width: 340px; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .nf-t-btn { height: 42px; width: 100%; }
+  .nf-t-more { margin-top: 30px; }
+  .nf-t-more p { font-size: 11px; }
+  .nf-t-more a { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-t-btn { transition: none; } }
+
+/* very small phones: keep the promo bar on one line (Ends … hidden) */
+@media (max-width: 370px) { .topbar-end { display: none; } }
+
+/* Landing page on phones (Nov 2026): the whole page scrolls (not a small box inside it),
+   so the headline never slides under the logo and the buttons never hide behind the logos.
+   Logos: 4 small ones on one line; the three test chips wrap instead of being cut off. */
+@media (max-width: 720px) {
+  .lp-frame { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 18px; }
+  .lp-hero { flex: none; justify-content: flex-start; overflow: visible; gap: 14px; padding: 14px 0 18px; }
+  .lp-h1 { font-size: clamp(34px, 10vw, 52px); }
+  .lp-sub { font-size: 14.5px; }
+  .lp-card { width: 100%; }
+  .lp-chips { flex-wrap: wrap; overflow: visible; }
+  .lp-chip { height: 34px; font-size: 13px; }
+  .lp-actions { flex-wrap: nowrap; }
+  .lp-btn { height: 46px; font-size: 15px; }
+  .lp-proof { gap: 6px; }
+  .lp-proof p { font-size: 11.5px; }
+  /* phones: just 4 small logos on one line (no swiping); the full set shows on desktop */
+  .lp-logos { flex-wrap: nowrap; gap: 18px; }
+  .lp-logos img { flex: none; width: 64px !important; height: 22px !important; object-fit: contain; transform: none; }
+  .lp-logos img:nth-child(n + 5) { display: none; }
 }

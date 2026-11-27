@@ -339,19 +339,19 @@ function HowItWorksMobile() {
   }, []);
 
   return (
-    <section aria-labelledby="story-title-m" className="bg-night px-4 pt-16 pb-14 text-white md:hidden">
+    <section aria-labelledby="story-title-m" className="bg-night px-4 pt-12 pb-12 text-white md:hidden">
       <p className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">How it works</p>
       <h2 id="story-title-m" className="mt-3 font-display text-[2.1rem] leading-[1.05] font-semibold tracking-[-0.02em]">
         Your DNA, read in
         <span className="block text-gold">four simple steps.</span>
       </h2>
-      <ol className="mt-8 space-y-3">
+      <ol className="mt-6 space-y-2.5">
         {steps.map((s, i) => (
           <li key={s.title} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
-            <Image src={s.image} alt="" width={160} height={160} className="h-20 w-20 shrink-0 rounded-xl object-cover" />
+            <Image src={s.image} alt="" width={160} height={160} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-[0.14em] text-gold">STEP {String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-0.5 text-lg leading-snug font-semibold">{s.title}</h3>
+              <h3 className="mt-0.5 text-base leading-snug font-semibold">{s.title}</h3>
               <p className="mt-0.5 text-sm leading-snug text-white/70">{s.short}</p>
             </div>
           </li>
@@ -361,7 +361,7 @@ function HowItWorksMobile() {
         See the full guide <FiArrowRight aria-hidden />
       </Link>
 
-      <div className="mt-14">
+      <div className="mt-10">
         <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.16em] text-gold uppercase">
           <span className="h-2 w-2 bg-gold" aria-hidden /> Ready when you are
         </p>

@@ -1,19 +1,23 @@
-import { FiArrowUpRight } from "react-icons/fi";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
+import { activePromo } from "@/lib/promo";
 
-// Thin bar above the header linking back to the main MGRC website
+// Promo announcement bar above the header (text in lib/promo.ts). Shows only while a promo
+// is running ("promo-only" in globals.css); otherwise there is no bar at all.
+// The link to mgrc.com.my lives in the footer (Nov 2026). Styles under "Top bar" in globals.css.
 export default function TopBar() {
+  if (!activePromo) return null;
   return (
-    <div className="bg-night-deep text-xs text-white/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 py-2">
-        <a
-          href={site.mainSite}
-          className="inline-flex items-center gap-1 font-semibold text-white hover:text-gold"
-        >
-          Visit mgrc.com.my
-          <FiArrowUpRight aria-hidden />
-        </a>
-      </div>
+    <div className="topbar promo-only">
+      <p className="topbar-promo">
+        <span className="topbar-tag">{activePromo.name}</span>
+        <span className="topbar-msg">{activePromo.bar}</span>
+        <span className="topbar-end">Ends {activePromo.endLabel.replace(/ \d{4}$/, "")}</span>
+        <Link href="/products/#pricing" className="topbar-cta">
+          View offer
+          <FiArrowRight aria-hidden />
+        </Link>
+      </p>
     </div>
   );
 }

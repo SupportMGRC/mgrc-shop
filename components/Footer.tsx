@@ -9,6 +9,7 @@ import {
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { site, whatsappLink, navLinks, legalLinks } from "@/lib/site";
 
 export default function Footer() {
@@ -127,6 +128,13 @@ export default function Footer() {
               </a>
             ))}
           </div>
+          <a
+            href={site.mainSite}
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold"
+          >
+            Visit mgrc.com.my
+            <FiArrowUpRight aria-hidden />
+          </a>
         </div>
       </div>
 

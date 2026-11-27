@@ -115,16 +115,16 @@ export default function WhyMgrc() {
                 <Headline id="why-mgrc-title" />
               </div>
               {/* 4 boxes on top, 3 centred below (desktop); 2 per row on phones */}
-              <ul className="mt-8 flex flex-wrap justify-center gap-3 md:mt-14 md:gap-5">
+              <ul className="mt-8 flex flex-wrap justify-center gap-3 max-sm:mt-6 max-sm:gap-2 md:mt-14 md:gap-5">
                 {reasons.map((title, j) => (
                   <li
                     key={title}
                     ref={(el) => {
                       gridItemRefs.current[j] = el;
                     }}
-                    className="flex min-h-24 w-[calc((100%-0.75rem)/2)] items-center justify-center rounded-3xl border border-white/15 bg-white/10 p-4 text-center backdrop-blur-md transition-[background-color,border-color] duration-300 hover:border-gold/60 hover:bg-white/15 md:min-h-40 md:w-[calc((100%-3.75rem)/4)] md:p-7"
+                    className="flex min-h-24 w-[calc((100%-0.75rem)/2)] items-center justify-center rounded-3xl border border-white/15 bg-white/10 p-4 max-sm:min-h-16 max-sm:w-[calc((100%-0.5rem)/2)] max-sm:rounded-2xl max-sm:p-3 text-center backdrop-blur-md transition-[background-color,border-color] duration-300 hover:border-gold/60 hover:bg-white/15 md:min-h-40 md:w-[calc((100%-3.75rem)/4)] md:p-7"
                   >
-                    <h3 className="font-display text-base leading-snug font-semibold text-white sm:text-lg md:text-2xl">{title}</h3>
+                    <h3 className="font-display text-base leading-snug font-semibold text-white max-sm:text-sm sm:text-lg md:text-2xl">{title}</h3>
                   </li>
                 ))}
               </ul>

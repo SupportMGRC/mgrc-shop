@@ -12,11 +12,11 @@ export default function FaqList({ items, openFirst = false }: { items: Faq[]; op
         {items.map((faq, i) => (
           <details
             key={faq.q}
-            className="faq-item group py-4 [&_summary::-webkit-details-marker]:hidden"
+            className="faq-item group py-4 max-sm:py-3 [&_summary::-webkit-details-marker]:hidden"
             open={openFirst && i === 0}
           >
             <summary className="flex cursor-pointer items-center justify-between gap-1.5 text-ink">
-              <h3 className="text-lg font-medium transition-colors group-hover:text-gold-dark">{faq.q}</h3>
+              <h3 className="text-lg font-medium transition-colors group-hover:text-gold-dark max-sm:text-base">{faq.q}</h3>
               <svg
                 aria-hidden="true"
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -28,7 +28,7 @@ export default function FaqList({ items, openFirst = false }: { items: Faq[]; op
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
               </svg>
             </summary>
-            <p className="max-w-2xl pt-3 leading-relaxed text-gray-700">{faq.a}</p>
+            <p className="max-w-2xl pt-3 leading-relaxed text-gray-700 max-sm:pt-2 max-sm:text-[15px]">{faq.a}</p>
             {faq.link && (
               <Link
                 href={faq.link.href}

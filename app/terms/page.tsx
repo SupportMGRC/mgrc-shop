@@ -61,8 +61,8 @@ export default function Page() {
   return (
     <>
       <PageHeader title="Terms & Conditions" intro="The terms that apply when you order and use MGRC genetic tests." />
-      <section className="py-16">
-        <div className="mx-auto max-w-3xl space-y-10 px-4">
+      <section className="py-16 max-sm:py-8">
+        <div className="mx-auto max-w-3xl space-y-10 px-4 max-sm:space-y-7">
           {notice.map((s, i) => (
             <div key={s.title}>
               <h2 className="font-display text-2xl font-semibold text-ink">
