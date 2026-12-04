@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./christmas.css";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +10,7 @@ import PromoPopup from "@/components/promo/PromoPopup";
 import FloatingChat from "@/components/FloatingChat";
 import { promoScript } from "@/lib/promo";
 import ShopChrome from "@/components/ShopChrome";
+import ChristmasEffects from "@/components/christmas/ChristmasEffects";
 
 // General Sans (Fontshare, free for commercial use — licence in app/fonts/).
 // Self-hosted, so it works in the static build and doesn't depend on Fontshare's servers.
@@ -20,6 +22,17 @@ const generalSans = localFont({
   ],
   variable: "--font-general-sans",
   display: "swap",
+});
+
+// Great Vibes (Google Fonts, SIL Open Font License — licence in app/fonts/): the script
+// "Merry Christmas" lettering. Only used by the Christmas look; the browser downloads it
+// only on pages that show that lettering.
+const greatVibes = localFont({
+  src: "./fonts/GreatVibes-Regular.woff2",
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,7 +56,7 @@ export default function RootLayout({
         {promoScript && <script dangerouslySetInnerHTML={{ __html: promoScript }} />}
       </head>
       <body
-        className={`${generalSans.variable} flex min-h-screen flex-col antialiased`}
+        className={`${generalSans.variable} ${greatVibes.variable} flex min-h-screen flex-col antialiased`}
       >
         <ShopChrome>
           <TopBar />
@@ -58,6 +71,8 @@ export default function RootLayout({
         <ShopChrome>
           <PromoPopup />
           <FloatingChat />
+          {/* Christmas: falling snow + Santa flying past (only while a Christmas promo runs) */}
+          <ChristmasEffects />
         </ShopChrome>
       </body>
     </html>

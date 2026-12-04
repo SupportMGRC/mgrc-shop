@@ -9,6 +9,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { activePromo, isPromoRunning, promoFromPrice, buy2Rows } from "@/lib/promo";
 import { getProduct } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
+import ChristmasPopup from "@/components/christmas/ChristmasPopup";
 
 // Promo popup (text and prices in lib/promo.ts; styles under "Promo popup" in globals.css).
 // - Opens a few seconds after the page loads, only while the promo is running.
@@ -119,6 +120,8 @@ export default function PromoPopup() {
   }, [open, close]);
 
   if (!open || !activePromo) return null;
+  // Christmas promo: candy-cane popup with three test cards (components/christmas/ChristmasPopup.tsx)
+  if (activePromo.theme === "christmas") return <ChristmasPopup close={close} closeRef={closeRef} />;
   const p = activePromo;
   const items = PRODUCTS.flatMap(({ id, tag }) => {
     const product = getProduct(id);

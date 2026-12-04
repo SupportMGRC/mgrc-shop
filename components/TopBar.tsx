@@ -8,7 +8,7 @@ import { activePromo } from "@/lib/promo";
 export default function TopBar() {
   if (!activePromo) return null;
   return (
-    <div className="topbar promo-only">
+    <div className={`topbar promo-only${activePromo.theme === "christmas" ? " is-xmas" : ""}`}>
       <p className="topbar-promo">
         <span className="topbar-tag">{activePromo.name}</span>
         <span className="topbar-msg">{activePromo.bar}</span>
