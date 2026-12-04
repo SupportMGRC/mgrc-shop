@@ -33,6 +33,10 @@ export type Promo = {
   // The crossed-out price is the normal bundle price in lib/products.ts.
   bundles: Record<string, Partial<Record<Tier, string>>>;
   bar: string; // text in the promo bar
+  // Optional festive look. "christmas" = candy-cane popup, red promo bar, falling snow,
+  // Santa flying past now and then, and the Christmas landing page (components/christmas/).
+  // Leave it out for the normal look. Everything festive switches off by itself at `end`.
+  theme?: "christmas";
   popup: {
     eyebrow: string;
     title: string; // last word is shown in shining gold
@@ -42,29 +46,30 @@ export type Promo = {
 };
 
 export const promo: Promo | null = {
-  id: "grand-launch-2026",
-  name: "Grand Launch Promo",
-  start: "2026-11-01T00:00:00+08:00",
-  end: "2026-12-01T00:00:00+08:00",
-  endLabel: "30 November 2026",
+  id: "christmas-2026",
+  name: "Christmas Promo",
+  theme: "christmas",
+  // Start is already in the past, so the promo shows as soon as the site is uploaded.
+  start: "2026-12-01T00:00:00+08:00",
+  end: "2027-01-01T00:00:00+08:00",
+  endLabel: "31 December 2026",
+  // 50% off every test (normal prices in lib/products.ts)
   prices: {
-    origene: { Essential: "RM1800", Premium: "RM2050" },
-    littlegeneius: { Essential: "RM1500", Premium: "RM1600" },
+    origene: { Essential: "RM1100", Premium: "RM1225" },
+    littlegeneius: { Essential: "RM900", Premium: "RM950" },
+    "dtect-pgx": { Essential: "RM1250", Premium: "RM1300" },
   },
-  buy2: {
-    origene: { Essential: "RM2800", Premium: "RM3300" },
-    littlegeneius: { Essential: "RM2400", Premium: "RM2600" },
-  },
+  buy2: {}, // no Buy 2 deal this time
   bundles: {
-    origene: { Essential: "RM2600", Premium: "RM2850" },
-    littlegeneius: { Essential: "RM2300", Premium: "RM2400" },
+    origene: { Essential: "RM1500", Premium: "RM1625" },
+    littlegeneius: { Essential: "RM1300", Premium: "RM1350" },
   },
-  bar: "ORIGENE® from RM1,800 · LittleGENEius from RM1,500 · Buy 2 special prices",
+  bar: "50% off ORIGENE®, LittleGENEius, Dtect® PGx and bundles",
   popup: {
-    eyebrow: "The MGRC Store is live",
-    title: "Grand Launch",
-    subtitle: "Special Promotion",
-    line: "Your DNA has a story. Read it today.",
+    eyebrow: "Merry Christmas",
+    title: "Everything 50% off", // "50% off" is shown in red
+    subtitle: "Every MGRC genetic test, Essential and Premium. Bundles too.",
+    line: "Half price until 31 December 2026.",
   },
 };
 

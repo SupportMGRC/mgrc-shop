@@ -1,0 +1,311 @@
+/* ───────────────────────── Christmas look (theme: "christmas" in lib/promo.ts) ─────────────────────────
+   Everything for the Christmas promo lives in this file and in components/christmas/:
+   red promo bar, candy-cane popup, falling snow, Santa flying past, and the Christmas
+   landing page. None of it shows once the promo has ended. Pictures: public/images/christmas/.
+   Script lettering: Great Vibes (--font-script, set up in app/layout.tsx). */
+
+/* ── Shared: countdown ── */
+.xm-count { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
+.xm-count-label { margin-right: 2px; }
+.xm-count-cell { display: inline-flex; min-width: 46px; flex-direction: column; align-items: center; padding: 6px 4px 5px; border-radius: 10px; line-height: 1; }
+.xm-count-cell b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.xm-count-cell small { margin-top: 3px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+
+/* ── Shared: Santa's sleigh and three reindeer (components/christmas/shared.tsx) ── */
+.xm-team { position: relative; width: 100%; aspect-ratio: 1000 / 440; }
+.xm-team-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.xm-trails { color: rgba(255, 255, 255, 0.75); }
+.xm-sleigh, .xm-deer { position: absolute; height: auto; max-width: none; }
+.xm-team-star { position: absolute; color: #f4cb79; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .xm-deer { animation: xm-gallop 0.85s ease-in-out infinite alternate; }
+  .xm-deer-2 { animation-delay: -0.3s; }
+  .xm-deer-1 { animation-delay: -0.55s; }
+  .xm-sleigh { animation: xm-gallop 1.3s ease-in-out infinite alternate; }
+  .xm-team-star { animation: xm-twinkle 2.4s ease-in-out infinite; }
+  .xm-team-star:nth-of-type(2n) { animation-delay: -1.1s; }
+}
+@keyframes xm-gallop { to { transform: translateY(-3.5%); } }
+@keyframes xm-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+@keyframes xm-float { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(-5deg); } }
+
+/* ── Falling snow (components/christmas/ChristmasEffects.tsx) ──
+   Above the page, under the popup. Clicks go straight through. */
+.xm-snow { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; pointer-events: none; }
+
+/* ── Santa flying past ── */
+.xm-fly { position: fixed; left: 0; z-index: 46; width: clamp(210px, 32vw, 460px); pointer-events: none; animation: xm-fly 11s linear forwards; will-change: transform; }
+.xm-fly-team { transform: rotate(-5deg); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18)); }
+.xm-fly .xm-trails { color: rgba(190, 200, 215, 0.8); }
+@keyframes xm-fly {
+  from { transform: translate3d(-110%, 30px, 0); }
+  to { transform: translate3d(100vw, -50px, 0); }
+}
+@media (max-width: 639px) { .xm-fly { animation-duration: 8s; } }
+
+/* ── Promo bar, Christmas colours (components/TopBar.tsx) ── */
+.topbar.is-xmas {
+  background: #a90912; color: #fff;
+  border-bottom: 3px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #fff 0 7px, #e0353d 7px 14px) 3;
+}
+.topbar.is-xmas .topbar-tag { background: #fff; color: #a90912; }
+.topbar.is-xmas .topbar-end { color: rgba(255, 255, 255, 0.8); }
+.topbar.is-xmas .topbar-cta { color: #fff; }
+
+/* ───────────────────────── Christmas popup (components/christmas/ChristmasPopup.tsx) ─────────────────────────
+   Phone: bottom sheet. Desktop: centred card. */
+.xp-pop {
+  --xp-red: #b3121b; --xp-red-d: #8d0b13; --xp-green: #1d6b3a;
+  --xp-ink: #2a1210; --xp-muted: #7f605b; --xp-paper: #fff9f6;
+  position: relative; width: 100%; max-height: 92vh; overflow-x: hidden; overflow-y: auto;
+  border-radius: 20px 20px 0 0; background: var(--xp-paper); color: var(--xp-ink);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  animation: pb-sheet 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.xp-stripe { height: 12px; background: repeating-linear-gradient(-45deg, #c8161f 0 12px, #fff 12px 24px); }
+.xp-close { position: absolute; top: 20px; right: 12px; z-index: 2; display: flex; height: 36px; width: 36px; align-items: center; justify-content: center; border-radius: 99px; background: #fff; color: var(--xp-ink); font-size: 17px; box-shadow: 0 2px 8px rgba(80, 10, 10, 0.18); transition: transform 160ms ease; }
+.xp-close:hover { transform: rotate(90deg); }
+.xp-close:focus-visible { outline: 2px solid var(--xp-red); outline-offset: 2px; }
+.xp-flake { position: absolute; color: #f6d4d4; pointer-events: none; }
+.xp-flake-1 { left: -14px; top: 30px; width: 70px; }
+.xp-flake-2 { right: 54px; top: 26px; width: 28px; }
+.xp-flake-3 { right: -10px; top: 120px; width: 52px; }
+
+.xp-body { position: relative; padding: 14px 16px 14px; text-align: center; }
+.xp-script { font-family: var(--font-script), cursive; color: var(--xp-green); font-size: 30px; line-height: 1.1; }
+.xp-title { font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+/* the normal popup's phone rule for #promo-title (globals.css) must not apply here */
+.xp-pop #promo-title { display: block; }
+.xp-title em { font-style: normal; color: var(--xp-red); white-space: nowrap; }
+.xp-sub { margin: 6px auto 0; max-width: 34em; color: var(--xp-muted); font-size: 13px; line-height: 1.45; }
+
+.xp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 12px; }
+.xp-card { position: relative; display: flex; height: 100%; flex-direction: column; align-items: center; padding: 12px 4px 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(179, 18, 27, 0.14), 0 8px 16px -12px rgba(120, 10, 10, 0.45); transition: transform 180ms ease, box-shadow 180ms ease; }
+.xp-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(179, 18, 27, 0.35), 0 12px 20px -12px rgba(120, 10, 10, 0.5); }
+.xp-card:focus-visible { outline: 2px solid var(--xp-red); outline-offset: 2px; }
+.xp-badge { position: absolute; top: -7px; right: -2px; padding: 2px 7px; border-radius: 99px; background: var(--xp-red); color: #fff; font-size: 10.5px; font-weight: 600; box-shadow: 0 3px 8px -2px rgba(120, 10, 10, 0.5); }
+.xp-cover { width: 40px; height: auto; margin-bottom: 7px; border-radius: 3px; box-shadow: 0 6px 12px -6px rgba(60, 10, 10, 0.6); transform: rotate(-4deg); }
+.xp-tag { color: var(--xp-muted); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
+.xp-name { margin-top: 1px; font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+.xp-was { margin-top: auto; padding-top: 5px; color: var(--xp-muted); font-size: 11px; }
+.xp-now { color: var(--xp-red); font-size: 16px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.xp-now small { color: var(--xp-muted); font-size: 10px; font-weight: 400; letter-spacing: 0; }
+
+.xp-count { color: var(--xp-muted); }
+.xp-count .xm-count-cell { min-width: 42px; background: #fdecec; color: var(--xp-ink); }
+.xp-count .xm-count-cell b { font-size: 16px; }
+.xp-btn { display: inline-flex; height: 46px; width: 100%; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; border-radius: 99px; background: var(--xp-red); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 10px 20px -12px rgba(140, 10, 20, 0.8); transition: transform 160ms ease, background-color 200ms ease; }
+.xp-btn:hover { background: var(--xp-red-d); }
+.xp-btn:active { transform: scale(0.98); }
+.xp-btn:focus-visible { outline: 2px solid var(--xp-red); outline-offset: 3px; }
+.xp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--xp-muted); font-size: 12px; }
+.xp-foot a { color: var(--xp-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.xp-foot a:hover { color: var(--xp-red); }
+
+@media (min-width: 640px) {
+  .xp-pop { max-width: 520px; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); animation: promo-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .xp-stripe { height: 14px; }
+  .xp-close { top: 24px; right: 14px; height: 40px; width: 40px; font-size: 18px; }
+  .xp-body { padding: 22px 28px 20px; }
+  .xp-script { font-size: 40px; }
+  .xp-title { font-size: 36px; }
+  .xp-sub { font-size: 14px; }
+  .xp-cards { gap: 12px; margin: 20px 0 16px; }
+  .xp-card { padding: 16px 8px 12px; }
+  .xp-cover { width: 54px; }
+  .xp-tag { font-size: 9.5px; }
+  .xp-name { font-size: 15px; }
+  .xp-now { font-size: 19px; }
+  .xp-count .xm-count-cell { min-width: 48px; }
+  .xp-count .xm-count-cell b { font-size: 18px; }
+  .xp-btn { height: 50px; margin-top: 16px; }
+  .xp-foot { margin-top: 12px; }
+}
+@media (max-width: 380px) {
+  .xp-cards { gap: 6px; }
+  .xp-name { font-size: 12.5px; }
+  .xp-now { font-size: 15px; }
+  .xp-tag { display: none; }
+}
+
+/* ───────────────────────── Christmas landing page (components/christmas/ChristmasLanding.tsx) ─────────────────────────
+   Red banner on top (the only place with the cartoon art); below it, the shop's own look
+   with red and gold accents. Phones: banner stacks (art, then text), cards stack. */
+.xl {
+  --red: #a90912; --red-2: #c3141e; --red-d: #74050c;
+  --gold: #e9ad35; --gold-l: #f4cb79; --gold-d: #9a5b0b;
+  --cream: #fbf6ee; --ink: #171512; --ink-2: #55504a; --ink-3: #8c877f; --line: rgba(23, 21, 18, 0.1);
+  position: relative; overflow-x: clip; background: var(--cream); color: var(--ink);
+}
+.xl :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+.xl h1, .xl h2, .xl h3 { margin: 0; }
+
+/* banner */
+.xl-hero { position: relative; overflow: hidden; padding-bottom: 56px; color: #fff; background: radial-gradient(ellipse 80% 90% at 30% 30%, var(--red-2) 0%, var(--red) 48%, var(--red-d) 100%); }
+.xl-hero-art { position: absolute; inset: 0; pointer-events: none; }
+.xl-hero-art::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.55;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.3px, transparent 1.8px), radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.5px);
+  background-size: 96px 96px, 57px 57px; background-position: 0 0, 28px 33px;
+}
+.xl-moon { position: absolute; left: -1.5%; top: 15%; width: clamp(130px, 21vw, 320px); height: auto; }
+.xl-flake { position: absolute; color: rgba(255, 255, 255, 0.5); pointer-events: none; }
+.xl-flake.is-faint { color: rgba(255, 255, 255, 0.28); }
+.xl-star { position: absolute; width: 18px; color: var(--gold); }
+.xl-star.is-sm { width: 12px; }
+
+.xl-nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px); }
+.xl-brand img { width: clamp(96px, 9vw, 132px); height: auto; }
+.xl-links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+.xl-links a { color: rgba(255, 255, 255, 0.82); transition: color 0.18s; }
+.xl-links a:hover { color: #fff; }
+.xl-nav-cta { display: inline-flex; height: 40px; align-items: center; gap: 6px; padding: 0 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); transition: background-color 0.18s; }
+.xl-nav-cta:hover { background: rgba(255, 255, 255, 0.22); }
+
+.xl-hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: center; gap: clamp(16px, 3vw, 48px); max-width: 1240px; min-height: min(620px, calc(100svh - 150px)); margin: 0 auto; padding: 8px clamp(16px, 4vw, 40px) 28px; }
+.xl-hero-team { position: relative; padding-top: 6%; }
+.xl-team { transform: rotate(-6deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .xl-team { animation: xm-float 6s ease-in-out infinite; }
+  .xl-star { animation: xm-twinkle 2.6s ease-in-out infinite; }
+  .xl-star.is-sm { animation-delay: -1.2s; }
+}
+.xl-hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.xl-hero-copy h1 { display: flex; flex-direction: column; align-items: center; }
+.xl-script { font-family: var(--font-script), cursive; font-size: clamp(64px, 8vw, 120px); font-weight: 400; line-height: 0.98; letter-spacing: 0; text-shadow: 0 0 22px rgba(255, 255, 255, 0.3); }
+.xl-ribbon { position: relative; display: block; width: min(100%, 420px); margin-top: clamp(14px, 1.8vw, 22px); filter: drop-shadow(0 8px 12px rgba(60, 0, 0, 0.35)); }
+.xl-ribbon span {
+  display: block; padding: 0.24em 0.8em 0.24em 1.3em;
+  background: linear-gradient(100deg, #c38619 0%, #f4cb79 30%, #e9ad35 55%, #f8dc9c 80%, #c38619 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.55em 50%);
+  color: #1d1105; font-family: var(--font-display); font-size: clamp(28px, 3.3vw, 46px); font-weight: 600;
+  letter-spacing: 0.03em; line-height: 1.1; text-transform: uppercase; white-space: nowrap;
+}
+.xl-lead { max-width: 30em; margin-top: 16px; color: var(--gold-l); font-size: clamp(14.5px, 1.15vw, 16.5px); line-height: 1.6; }
+.xl-count { margin-top: 18px; color: rgba(255, 255, 255, 0.85); }
+.xl-count .xm-count-cell { background: rgba(0, 0, 0, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); color: #fff; }
+.xl-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.xl-btn { display: inline-flex; height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 99px; font-size: 15px; font-weight: 600; transition: transform 0.16s, filter 0.18s, background-color 0.18s; }
+.xl-btn:active { transform: scale(0.98); }
+.xl-btn.is-gold { background: linear-gradient(180deg, #f7d58c, #e9ad35); color: #2a1503; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6); }
+.xl-btn.is-gold:hover { filter: brightness(1.06); }
+.xl-btn.is-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); }
+.xl-btn.is-line:hover { background: rgba(255, 255, 255, 0.1); }
+.xl-hero-edge { position: absolute; bottom: -1px; left: 0; z-index: 2; width: 100%; height: 56px; fill: var(--cream); }
+
+/* sections */
+.xl-sec { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 4vw, 40px); }
+.xl-sec.is-white { background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.xl-head { max-width: 640px; margin: 0 auto clamp(24px, 3vw, 36px); text-align: center; }
+.xl-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3.3vw, 42px); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; }
+.xl-head p { margin-top: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.xl-head.is-small { margin-bottom: 20px; }
+.xl-head.is-small h2 { font-size: clamp(22px, 2.3vw, 28px); letter-spacing: -0.025em; }
+.xl-head.is-small p { margin-top: 4px; }
+.xl-eyebrow { display: inline-block; margin-bottom: 12px !important; padding: 5px 12px; border-radius: 99px; background: #fbe4e4; color: var(--red) !important; font-size: 12px !important; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* test cards — about 340px wide on desktop */
+.xl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1060px; margin: 0 auto; }
+.xl-card, .xl-bcard { position: relative; display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgba(80, 20, 10, 0.45); transition: transform 0.2s, box-shadow 0.2s; }
+.xl-card::before, .xl-bcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 20px 20px 0 0; background: repeating-linear-gradient(-45deg, #c8161f 0 8px, #fff 8px 16px); }
+.xl-card:hover, .xl-bcard:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(169, 9, 18, 0.25), 0 24px 44px -28px rgba(120, 20, 10, 0.55); }
+.xl-badge { position: absolute; top: 18px; right: 16px; padding: 4px 10px; border-radius: 99px; background: var(--red); color: #fff; font-size: 12.5px; font-weight: 600; }
+.xl-badge.is-inline { position: static; flex: none; }
+.xl-card-top { display: flex; align-items: center; gap: 14px; padding-right: 48px; }
+.xl-cover { width: 60px; height: auto; flex: none; border-radius: 4px; box-shadow: 0 10px 18px -10px rgba(40, 20, 10, 0.6); transform: rotate(-4deg); }
+.xl-tag { color: var(--gold-d); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.xl-card h3 { margin-top: 2px; font-size: 20px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.xl-card-top p { margin-top: 3px; color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+.xl-tiers { margin: 16px 0; border-top: 1px solid var(--line); }
+.xl-tier { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.xl-tier dt { min-width: 0; font-size: 15px; font-weight: 600; }
+.xl-tier dt small { display: block; margin-top: 1px; color: var(--ink-3); font-size: 12px; font-weight: 400; line-height: 1.35; }
+.xl-tier dd { display: flex; flex: none; flex-direction: column; align-items: flex-end; }
+.xl-tier s { color: var(--ink-3); font-size: 12.5px; }
+.xl-tier b { color: var(--red); font-size: 21px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.xl-card-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.xl-order { display: inline-flex; height: 44px; flex: 1; align-items: center; justify-content: center; gap: 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; transition: background-color 0.18s, color 0.18s, transform 0.16s; }
+.xl-order:hover { background: #33302b; }
+.xl-order:active { transform: scale(0.98); }
+.xl-order.is-line { flex: none; width: 100%; margin-top: auto; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.xl-order.is-line:hover { background: var(--ink); color: #fff; }
+.xl-more { display: inline-flex; height: 44px; align-items: center; gap: 3px; padding: 0 8px; color: var(--ink-2); font-size: 14px; font-weight: 600; transition: color 0.18s; }
+.xl-more:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* bundles */
+.xl-bundles { max-width: 1060px; margin: clamp(36px, 5vw, 56px) auto 0; scroll-margin-top: 20px; }
+.xl-bgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
+.xl-bcard-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.xl-bcard h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.xl-bcard .xl-tiers { margin: 12px 0 16px; }
+.xl-fine { margin-top: 26px; color: var(--ink-3); font-size: 12.5px; text-align: center; }
+
+/* how to order + logos */
+.xl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1060px; margin: 0 auto; }
+.xl-steps li { padding: 4px 6px; text-align: center; }
+.xl-step-ico { position: relative; display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 18px; background: #fcf3e3; color: var(--gold-d); font-size: 23px; }
+.xl-step-ico b { position: absolute; top: -6px; right: -6px; display: grid; width: 22px; height: 22px; place-items: center; border-radius: 99px; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 600; }
+.xl-steps h3 { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.xl-steps p { margin-top: 4px; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+.xl-proof { margin-top: clamp(36px, 5vw, 56px); text-align: center; }
+.xl-proof p { color: var(--ink-3); font-size: 13px; }
+.xl-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 34px; margin-top: 16px; }
+.xl-logos img { height: 28px; object-fit: contain; filter: grayscale(1); opacity: 0.7; }
+
+/* closing red band + footer */
+.xl-end { position: relative; overflow: hidden; padding: clamp(44px, 6vw, 80px) 20px; background: radial-gradient(ellipse 70% 120% at 50% 0%, var(--red-2), var(--red) 55%, var(--red-d)); color: #fff; text-align: center; }
+.xl-end h2 { position: relative; font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.03em; }
+.xl-end p { position: relative; margin-top: 8px; color: var(--gold-l); font-size: 15px; }
+.xl-end .xl-hero-actions { position: relative; }
+.xl-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; max-width: 1180px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px); color: var(--ink-3); font-size: 12.5px; }
+.xl-foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.xl-foot a:hover { color: var(--ink); }
+
+/* tablets and small laptops */
+@media (max-width: 1023px) {
+  .xl-links { display: none; }
+  .xl-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+  .xl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; row-gap: 28px; }
+}
+
+/* phones: banner stacks — sleigh first, then the text */
+@media (max-width: 767px) {
+  .xl-hero { padding-bottom: 40px; }
+  .xl-nav { padding-top: 14px; padding-bottom: 6px; }
+  .xl-nav-cta { height: 36px; padding: 0 13px; font-size: 13px; }
+  .xl-hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 4px; padding-top: 0; padding-bottom: 18px; }
+  .xl-hero-team { width: min(100%, 440px); margin: 0 auto; padding: 6% 2% 0; }
+  .xl-moon { left: -12%; top: 11%; width: 150px; }
+  .xl-flake:nth-of-type(1), .xl-flake:nth-of-type(4), .xl-flake.is-faint { display: none; }
+  .xl-script { font-size: clamp(50px, 15vw, 70px); }
+  .xl-ribbon { width: min(100%, 300px); margin-top: 12px; }
+  .xl-ribbon span { font-size: clamp(24px, 7.5vw, 32px); }
+  .xl-lead { margin-top: 12px; font-size: 14px; line-height: 1.55; }
+  .xl-count { margin-top: 14px; gap: 5px; }
+  .xl-count .xm-count-label { display: none; }
+  .xl-count .xm-count-cell { min-width: 52px; }
+  .xl-hero-actions { width: 100%; margin-top: 16px; }
+  .xl-hero-actions .xl-btn { flex: 1 1 100%; height: 46px; }
+  .xl-hero-edge { height: 34px; }
+
+  .xl-head h2 { font-size: 27px; }
+  .xl-head p { font-size: 14px; }
+  .xl-card, .xl-bcard { padding: 20px 16px 16px; border-radius: 18px; }
+  .xl-cover { width: 52px; }
+  .xl-card h3 { font-size: 18px; }
+  .xl-card-top p { font-size: 13px; }
+  .xl-tier b { font-size: 19px; }
+  .xl-bgrid { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: 14px; }
+  .xl-grid { gap: 14px; }
+  .xl-steps { gap: 22px 12px; }
+  .xl-step-ico { width: 48px; height: 48px; border-radius: 15px; font-size: 20px; }
+  .xl-steps h3 { font-size: 14.5px; }
+  .xl-steps p { font-size: 12.5px; }
+  .xl-logos { gap: 14px 22px; }
+  .xl-logos img { height: 22px; }
+  .xl-logos img:nth-child(n + 7) { display: none; }
+  .xl-foot { flex-direction: column; text-align: center; }
+  .xl-foot nav { justify-content: center; }
+}
