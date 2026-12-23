@@ -121,11 +121,11 @@ export default function ChristmasLanding() {
                 Christmas
               </span>
               <span className="xl-ribbon">
-                <span>{pct > 0 ? `${pct}% off` : promoName}</span>
+                <span>{pct > 0 ? `Up to ${pct}% off` : promoName}</span>
               </span>
             </h1>
             <p className="xl-lead">
-              Half price on every MGRC genetic test: ORIGENE®, LittleGENEius and Dtect® PGx, bundles included. Until {endLabel}.
+              Up to 50% off every MGRC genetic test: ORIGENE®, LittleGENEius and Dtect® PGx, bundles included. Until {endLabel}.
             </p>
             {p && <Countdown end={p.end} className="xl-count" />}
             <div className="xl-hero-actions">
@@ -149,13 +149,13 @@ export default function ChristmasLanding() {
           <p className="xl-eyebrow">
             {promoName} · until {endLabel}
           </p>
-          <h2 id="xl-offers-h">Half price on every test</h2>
+          <h2 id="xl-offers-h">Up to 50% off every test</h2>
           <p>A simple cheek swab at home. Choose Essential (digital report) or Premium (digital report plus a printed or hardcover copy).</p>
         </div>
         <div className="xl-grid">
           {products.map((x) => (
             <article key={x.id} className="xl-card" aria-labelledby={`xl-${x.id}`}>
-              {pct > 0 && <span className="xl-badge">−{pct}%</span>}
+              {pct > 0 && <span className="xl-badge">Up to {pct}% off</span>}
               <div className="xl-card-top">
                 <Image src={x.image} alt="" width={480} height={679} className="xl-cover" />
                 <div>
@@ -193,7 +193,7 @@ export default function ChristmasLanding() {
                 <article key={b.withId} className="xl-bcard" aria-labelledby={`xl-b-${b.withId}`}>
                   <div className="xl-bcard-head">
                     <h3 id={`xl-b-${b.withId}`}>{b.label}</h3>
-                    {pct > 0 && <span className="xl-badge is-inline">−{pct}%</span>}
+                    {pct > 0 && <span className="xl-badge is-inline">Up to {pct}% off</span>}
                   </div>
                   <dl className="xl-tiers">
                     {b.packages.map((pkg) => (

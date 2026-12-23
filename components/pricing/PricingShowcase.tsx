@@ -333,7 +333,7 @@ export default function PricingShowcase() {
                 onChange={setView}
                 options={[
                   { value: "normal", label: "Normal" },
-                  { value: "promo", label: activePromo.name, short: "Promo", tag: promoPct ? `−${promoPct}%` : undefined },
+                  { value: "promo", label: activePromo.name, short: "Promo", tag: promoPct ? `Up to ${promoPct}% off` : undefined },
                 ]}
               />
             )}

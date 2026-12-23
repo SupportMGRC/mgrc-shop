@@ -11,8 +11,8 @@ const christmas = activePromo?.theme === "christmas";
 
 export const metadata: Metadata = christmas
   ? {
-      title: "Christmas Promo: 50% off MGRC Genetic Tests | ORIGENE®, LittleGENEius, Dtect® PGx",
-      description: `Half price on ORIGENE®, LittleGENEius, Dtect® PGx and bundles until ${activePromo?.endLabel}. A simple cheek swab at home. Order via WhatsApp.`,
+      title: "Christmas Promo: Up to 50% off MGRC Genetic Tests | ORIGENE®, LittleGENEius, Dtect® PGx",
+      description: `Up to 50% off ORIGENE®, LittleGENEius, Dtect® PGx and bundles until ${activePromo?.endLabel}. A simple cheek swab at home. Order via WhatsApp.`,
     }
   : {
       title: "MGRC Genetic Tests | ORIGENE®, LittleGENEius, Dtect® PGx",

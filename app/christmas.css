@@ -180,7 +180,7 @@
   display: block; padding: 0.24em 0.8em 0.24em 1.3em;
   background: linear-gradient(100deg, #c38619 0%, #f4cb79 30%, #e9ad35 55%, #f8dc9c 80%, #c38619 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.55em 50%);
-  color: #1d1105; font-family: var(--font-display); font-size: clamp(28px, 3.3vw, 46px); font-weight: 600;
+  color: #1d1105; font-family: var(--font-display); font-size: clamp(24px, 2.7vw, 38px); font-weight: 600;
   letter-spacing: 0.03em; line-height: 1.1; text-transform: uppercase; white-space: nowrap;
 }
 .xl-lead { max-width: 30em; margin-top: 16px; color: var(--gold-l); font-size: clamp(14.5px, 1.15vw, 16.5px); line-height: 1.6; }
@@ -211,7 +211,7 @@
 .xl-card, .xl-bcard { position: relative; display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgba(80, 20, 10, 0.45); transition: transform 0.2s, box-shadow 0.2s; }
 .xl-card::before, .xl-bcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 20px 20px 0 0; background: repeating-linear-gradient(-45deg, #c8161f 0 8px, #fff 8px 16px); }
 .xl-card:hover, .xl-bcard:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(169, 9, 18, 0.25), 0 24px 44px -28px rgba(120, 20, 10, 0.55); }
-.xl-badge { position: absolute; top: 18px; right: 16px; padding: 4px 10px; border-radius: 99px; background: var(--red); color: #fff; font-size: 12.5px; font-weight: 600; }
+.xl-badge { position: absolute; top: -9px; right: 14px; z-index: 1; padding: 4px 10px; border-radius: 99px; background: var(--red); color: #fff; font-size: 12.5px; font-weight: 600; }
 .xl-badge.is-inline { position: static; flex: none; }
 .xl-card-top { display: flex; align-items: center; gap: 14px; padding-right: 48px; }
 .xl-cover { width: 60px; height: auto; flex: none; border-radius: 4px; box-shadow: 0 10px 18px -10px rgba(40, 20, 10, 0.6); transform: rotate(-4deg); }

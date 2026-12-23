@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MGRC Shop
 
-## Getting Started
+The online shop of Malaysian Genomics Resource Centre Berhad (MGRC). It shows our genetic tests (ORIGENE®, LittleGENEius, Dtect® PGx) and customers order through **WhatsApp**. There is no cart, no online payment and no customer login.
 
-First, run the development server:
+| | |
+|---|---|
+| **Live site** | https://shop.mgrc.com.my |
+| **Landing page** (for ads and blasts) | https://shop.mgrc.com.my/landing/ |
+| **Preview site** (staff review) | https://testshop.mgrc.com.my |
+| **Main company site** (separate WordPress site) | https://www.mgrc.com.my, its "Shop" menu tab links here |
+| **Looked after by** | Software Engineering & System Support, MGRC |
+| **Content comes from** | Genomics department |
+
+---
+
+## Forgot everything? Start here
+
+1. This is a **Next.js** website. You edit code on your PC, run one command, and it becomes a folder of plain HTML files.
+2. That folder (`out`) is **uploaded by hand to cPanel**. Pushing to GitHub does **not** update the website.
+3. Almost all text and prices are in the **`lib/`** folder. You rarely need to touch anything else.
+4. There is **no database, no admin page and no server code**. To change the site: edit, build, upload.
+
+| I want to... | Read |
+|---|---|
+| Run the site on my PC | [Quick start](#quick-start) below |
+| Change a price, run a promo, edit FAQ, videos or reports | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) |
+| Put my changes on testshop or live | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Set up a new PC, undo a bad upload, fix an error | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Find where the logins are kept | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#where-to-find-the-logins) |
+| Understand how the site is built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+
+---
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) **20.9 or newer** and [Git](https://git-scm.com).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/SupportMGRC/mgrc-shop.git
+cd mgrc-shop
+git checkout Noor        # the daily working branch
+npm install              # first time only, or after package.json changes
+npm run dev              # then open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The page refreshes by itself when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site on your PC while you edit |
+| `npm run build` | Checks the code and creates the `out` folder to upload |
+| `npm run lint` | Looks for code mistakes |
 
-## Learn More
+`npm run start` does not work with this project, because the site is exported as plain files. Use `npm run dev`.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What it is built with
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Tool | Version | What it is for |
+|---|---|---|
+| [Next.js](https://nextjs.org/docs) | 16 | The framework. Turns the code into web pages |
+| [React](https://react.dev) | 19 | The building blocks (components) of each page |
+| [TypeScript](https://www.typescriptlang.org) | 5 | JavaScript that catches typing mistakes before upload |
+| [Tailwind CSS](https://tailwindcss.com/docs) | 4 | Styling, written as class names in the components |
+| [react-icons](https://react-icons.github.io/react-icons/) | 5 | Icons |
+| Python (optional) | 3 | One script that turns sample report PDFs into images |
 
-## Deploy on Vercel
+Exact versions are in `package.json` and `package-lock.json`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Folders
+
+```
+mgrc-shop/
+├── lib/           ← TEXT AND PRICES. Edit here most of the time
+├── app/           ← the pages (each folder = one web address) and the CSS
+├── components/    ← the parts that pages are made of
+├── public/        ← images, videos, brochures
+├── scripts/       ← sample report PDF → images
+├── docs/          ← the guides linked above
+│
+├── out/           ← created by "npm run build". This is what you upload (not in Git)
+├── node_modules/  ← created by "npm install" (not in Git)
+└── report-sources/← original sample report PDFs, on the PC only (not in Git)
+```
+
+---
+
+## Rules to remember
+
+- **Never put passwords, keys or customer data in this repo**, including in these docs.
+- **Never commit the original sample report PDFs.** Only their page images are published.
+- **Keep the repo private.** Check in GitHub: Settings → General → Danger Zone.
+- **Check on testshop first**, then upload to live.
+- **Wording about tests, health, terms and refunds** must come from Genomics. Don't rewrite it.
+
+`AGENTS.md` and `CLAUDE.md` are notes for AI coding tools. Next.js adds to `AGENTS.md` by itself, so leave them there.

@@ -23,9 +23,9 @@ const PRODUCTS = [
 const num = (s: string) => Number(s.replace(/[^\d]/g, ""));
 const RM = (n: number) => `RM${n.toLocaleString("en-MY")}`;
 
-// Shows "50% off" (or any "NN% off") in red inside the title
+// Shows "50% off" or "Up to 50% off" (any "NN% off") in red inside the title
 function Title({ text }: { text: string }) {
-  const m = text.match(/\d+%\s*off/i);
+  const m = text.match(/(up to\s+)?\d+%\s*off/i);
   if (!m || m.index === undefined) return <>{text}</>;
   return (
     <>
@@ -73,7 +73,7 @@ export default function ChristmasPopup({ close, closeRef }: { close: () => void;
             {items.map((x) => (
               <li key={x.id}>
                 <Link href={`/products/${x.id}/`} onClick={close} className="xp-card">
-                  {x.pct > 0 && <span className="xp-badge">−{x.pct}%</span>}
+                  {x.pct > 0 && <span className="xp-badge">Up to {x.pct}%</span>}
                   <Image src={x.product.image} alt="" width={480} height={679} className="xp-cover" />
                   <span className="xp-tag">{x.tag}</span>
                   <span className="xp-name">{x.product.name}</span>

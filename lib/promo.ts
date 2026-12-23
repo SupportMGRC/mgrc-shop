@@ -53,10 +53,11 @@ export const promo: Promo | null = {
   start: "2026-12-01T00:00:00+08:00",
   end: "2027-01-01T00:00:00+08:00",
   endLabel: "31 December 2026",
-  // 50% off every test (normal prices in lib/products.ts)
+  // 50% off (normal prices in lib/products.ts), except ORIGENE Premium (about 45% off) and
+  // LittleGENEius Premium (about 47% off), so the site says "up to 50% off".
   prices: {
-    origene: { Essential: "RM1100", Premium: "RM1225" },
-    littlegeneius: { Essential: "RM900", Premium: "RM950" },
+    origene: { Essential: "RM1100", Premium: "RM1350" },
+    littlegeneius: { Essential: "RM900", Premium: "RM1000" },
     "dtect-pgx": { Essential: "RM1250", Premium: "RM1300" },
   },
   buy2: {}, // no Buy 2 deal this time
@@ -64,12 +65,12 @@ export const promo: Promo | null = {
     origene: { Essential: "RM1500", Premium: "RM1625" },
     littlegeneius: { Essential: "RM1300", Premium: "RM1350" },
   },
-  bar: "50% off ORIGENE®, LittleGENEius, Dtect® PGx and bundles",
+  bar: "Up to 50% off ORIGENE®, LittleGENEius, Dtect® PGx and bundles",
   popup: {
     eyebrow: "Merry Christmas",
-    title: "Everything 50% off", // "50% off" is shown in red
+    title: "Up to 50% off everything", // "Up to 50% off" is shown in red
     subtitle: "Every MGRC genetic test, Essential and Premium. Bundles too.",
-    line: "Half price until 31 December 2026.",
+    line: "Up to 50% off until 31 December 2026.",
   },
 };
 

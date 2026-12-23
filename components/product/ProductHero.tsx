@@ -107,7 +107,7 @@ export default function ProductHero({ id }: { id: string }) {
                     onChange={setView}
                     options={[
                       { value: "normal", label: "Normal" },
-                      { value: "promo", label: "Promo", tag: promoPct ? `−${promoPct}%` : undefined },
+                      { value: "promo", label: "Promo", tag: promoPct ? `Up to ${promoPct}%` : undefined },
                     ]}
                   />
                 )}
