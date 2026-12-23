@@ -25,7 +25,6 @@ flowchart LR
     CODE["Code<br/>lib, app, components, public"] -->|npm run build| OUT["out folder<br/>plain HTML, CSS, JS"]
   end
   CODE -->|git push| GH["GitHub<br/>backup and history only"]
-  OUT -->|zip, upload by hand| TEST["testshop.mgrc.com.my<br/>staff preview"]
   OUT -->|zip, upload by hand| LIVE["shop.mgrc.com.my<br/>live"]
   WP["www.mgrc.com.my<br/>WordPress, Shop tab"] -->|link| LIVE
   LIVE --> V["Visitor's browser"]
@@ -238,7 +237,7 @@ There are no environment variables, API keys or `.env` files in this project.
 - The browser remembers only small things for one visit, such as "popup already closed".
 - There is no analytics or tracking code in this project.
 - Never commit passwords, keys, customer data or original report PDFs.
-- Old commits stay readable. **Deleting a file does not remove it from Git history**, and early commits contain old sample report PDFs. This is one reason to keep the repo private.
+- Old commits stay readable. **Deleting a file does not remove it from Git history**, so check what you are committing first.
 
 ## Known limits
 

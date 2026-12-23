@@ -6,7 +6,6 @@ The online shop of Malaysian Genomics Resource Centre Berhad (MGRC). It shows ou
 |---|---|
 | **Live site** | https://shop.mgrc.com.my |
 | **Landing page** (for ads and blasts) | https://shop.mgrc.com.my/landing/ |
-| **Preview site** (staff review) | https://testshop.mgrc.com.my |
 | **Main company site** (separate WordPress site) | https://www.mgrc.com.my, its "Shop" menu tab links here |
 | **Looked after by** | Software Engineering & System Support, MGRC |
 | **Content comes from** | Genomics department |
@@ -24,7 +23,7 @@ The online shop of Malaysian Genomics Resource Centre Berhad (MGRC). It shows ou
 |---|---|
 | Run the site on my PC | [Quick start](#quick-start) below |
 | Change a price, run a promo, edit FAQ, videos or reports | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) |
-| Put my changes on testshop or live | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Put my changes on the live site | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Set up a new PC, undo a bad upload, fix an error | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Find where the logins are kept | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#where-to-find-the-logins) |
 | Understand how the site is built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
@@ -36,12 +35,14 @@ The online shop of Malaysian Genomics Resource Centre Berhad (MGRC). It shows ou
 You need [Node.js](https://nodejs.org) **20.9 or newer** and [Git](https://git-scm.com).
 
 ```bash
-git clone https://github.com/SupportMGRC/mgrc-shop.git
+git clone REPO-ADDRESS   # on GitHub: green "Code" button → HTTPS → copy
 cd mgrc-shop
-git checkout Noor        # the daily working branch
+git checkout your-branch # your working branch, see the hint below
 npm install              # first time only, or after package.json changes
 npm run dev              # then open http://localhost:3000
 ```
+
+**Hint:** `your-branch` is the branch that is not `main`. Run `git branch -a` to see its name. It is usually named after the developer.
 
 The page refreshes by itself when you save a file. Press `Ctrl + C` in the terminal to stop.
 
@@ -94,8 +95,8 @@ mgrc-shop/
 
 - **Never put passwords, keys or customer data in this repo**, including in these docs.
 - **Never commit the original sample report PDFs.** Only their page images are published.
-- **Keep the repo private.** Check in GitHub: Settings → General → Danger Zone.
-- **Check on testshop first**, then upload to live.
+- **Keep the repo private if you can.** Check in GitHub: Settings → General → Danger Zone.
+- **Check on your PC first** (`npm run dev`), then upload to live. There is no preview site.
 - **Wording about tests, health, terms and refunds** must come from Genomics. Don't rewrite it.
 
 `AGENTS.md` and `CLAUDE.md` are notes for AI coding tools. Next.js adds to `AGENTS.md` by itself, so leave them there.

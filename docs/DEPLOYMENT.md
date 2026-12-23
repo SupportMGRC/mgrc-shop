@@ -5,8 +5,8 @@ How to get your changes onto the website, and what to do when something goes wro
 - [In short](#in-short)
 - [Git branches](#git-branches)
 - [Daily work](#daily-work)
-- [Upload to testshop](#upload-to-testshop)
-- [Go live](#go-live)
+- [Merge to main](#merge-to-main)
+- [Upload to the live site](#upload-to-the-live-site)
 - [Undo a bad upload](#undo-a-bad-upload)
 - [Set up a new PC](#set-up-a-new-pc)
 - [The .htaccess file](#the-htaccess-file)
@@ -16,20 +16,32 @@ How to get your changes onto the website, and what to do when something goes wro
 
 ## In short
 
-**edit → `npm run dev` → commit and push → `npm run build` → upload `out` to testshop → check → merge to `main` → build again → upload to live**
+**edit → `npm run dev` → check → commit and push → merge to `main` → `npm run build` → upload `out` to cPanel → check the live site**
 
 > Pushing to GitHub does **not** update the website. You must upload the `out` folder.
 
-| Site | Folder in cPanel | Branch |
-|---|---|---|
-| https://testshop.mgrc.com.my (preview) | `public_html/testshop.mgrc.com.my` | `Noor` |
-| https://shop.mgrc.com.my (live) | `public_html/shop.mgrc.com.my` | `main` |
+| | |
+|---|---|
+| Live site | https://shop.mgrc.com.my |
+| Folder in cPanel | The folder with the same name as the website address |
+| Branch to build from | `main` |
+
+There is **no preview site**, so check everything on your PC before you upload.
+
+**Hints, if you forgot:**
+
+| What | How to find it |
+|---|---|
+| `your-branch` | Run `git branch -a`. It is the one that is not `main`, usually named after the developer |
+| Site folder | cPanel → Domains, "Document Root" column. It shows the exact folder of the site |
+
+In the commands below, replace `your-branch` with the real branch name.
 
 ## Git branches
 
 | Branch | For |
 |---|---|
-| `Noor` | Daily work |
+| `your-branch` | Daily work. One branch for each developer |
 | `main` | Approved code, the same as the live site |
 
 ## Daily work
@@ -37,7 +49,7 @@ How to get your changes onto the website, and what to do when something goes wro
 Open a terminal in the project folder:
 
 ```bash
-git checkout Noor
+git checkout your-branch
 git pull
 npm run dev                # check at http://localhost:3000
 ```
@@ -50,7 +62,22 @@ git commit -m "Say what changed"
 git push
 ```
 
-## Upload to testshop
+## Merge to main
+
+Only after you have checked everything on your PC and the change is approved.
+
+```bash
+git checkout main
+git pull
+git merge your-branch
+git push
+```
+
+Stay on `main` for the build and upload below.
+
+## Upload to the live site
+
+Make sure you are on `main` (run `git branch`, the one with `*`).
 
 **1. Build**
 
@@ -66,9 +93,9 @@ Open the `out` folder, select everything **inside** it, and zip that. Don't zip 
 
 **3. Clear the old files**
 
-In cPanel → File Manager, open the site's **own** folder: `public_html/testshop.mgrc.com.my` (or `public_html/shop.mgrc.com.my` for live).
+In cPanel → File Manager, open the site's **own** folder. It has the same name as the website address.
 
-> **Check the folder name before you delete.** Never clear `public_html` itself. Other sites are inside it.
+> **Check the folder name before you delete.** Never clear the main folder that holds all the sites.
 
 First turn on **Settings → Show Hidden Files**, so you can see the names that start with a dot.
 
@@ -109,24 +136,14 @@ Press `Ctrl + Shift + R` to skip the browser's saved copy, then check:
 - [ ] It looks fine on a phone
 - [ ] A wrong address, such as `/abc/`, shows our 404 page
 
-## Go live
+**6. Finish**
 
-Only after testshop is checked and approved.
-
-```bash
-git checkout main
-git pull
-git merge Noor
-git push
-npm run build
-```
-
-Upload `out` to `public_html/shop.mgrc.com.my`, using the same steps as testshop. **Keep a copy of the zip**, named with the date, e.g. `shop-2026-12-23.zip`. It is your fastest way back.
+Keep a copy of the zip, named with the date, e.g. `shop-2026-12-23.zip`. It is your fastest way back if something goes wrong.
 
 Then return to your working branch:
 
 ```bash
-git checkout Noor
+git checkout your-branch
 git merge main
 git push
 ```
@@ -142,11 +159,11 @@ git log --oneline          # find the last good version, copy its code, e.g. 0f3
 git checkout 0f3d613
 npm install
 npm run build              # upload this out folder
-git checkout Noor          # go back to your work
+git checkout your-branch   # go back to your work
 npm install
 ```
 
-This fixes the website only. The mistake is still in the code, so fix it on `Noor` before the next upload.
+This fixes the website only. The mistake is still in the code, so fix it on your branch before the next upload.
 
 ## Set up a new PC
 
@@ -154,11 +171,11 @@ This fixes the website only. The mistake is still in the code, so fix it on `Noo
 2. Run:
 
 ```bash
-git clone https://github.com/SupportMGRC/mgrc-shop.git
+git clone REPO-ADDRESS     # on GitHub: green "Code" button → HTTPS → copy
 cd mgrc-shop
 git config user.name "Your Name"
 git config user.email "your-github-email"
-git checkout Noor
+git checkout your-branch
 npm install
 npm run dev
 ```
@@ -169,16 +186,13 @@ Keep only one working copy of the project, so you never edit the wrong one.
 
 ## The .htaccess file
 
-This file is on the server, **not in this repo**, so the build never replaces it. The two sites have almost the same rules:
+This file is on the server, **not in this repo**, so the build never replaces it. Its rules:
 
-| Rule | testshop | live |
-|---|---|---|
-| Force HTTPS | Yes | Yes |
-| Show our 404 page | Yes | Yes |
-| Hide folder listings | Yes | Yes |
-| Tell Google not to list the site (`noindex`) | **Yes** | **No** |
+- Force HTTPS
+- Show our 404 page
+- Hide folder listings
 
-> Never copy testshop's `.htaccess` to live. It would remove the shop from Google.
+> Never add a `noindex` rule here. It would remove the shop from Google.
 
 If it is ever deleted, first ask the hosting vendor to restore it from backup. If they can't, this example has the same rules:
 
@@ -190,25 +204,20 @@ Options -Indexes
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-# TESTSHOP ONLY. Never add this on live
-# <IfModule mod_headers.c>
-#   Header set X-Robots-Tag "noindex, nofollow"
-# </IfModule>
 ```
 
 ## Where to find the logins
 
-**No password is ever written in this repo.** This table only says where to look. Fill in the last column with a **place** (for example "IT password manager"), never the password.
+**No password is ever written in this repo.** This table only gives hints on where to look or who to ask.
 
-| Login | Needed for | If you can't get in | Kept in |
-|---|---|---|---|
-| GitHub, `SupportMGRC` | Code, repo settings, giving access | Use "Forgot password" with the company account's email | _fill in_ |
-| Your own GitHub account | Pushing code | An admin of `SupportMGRC` can add you under Settings → Collaborators | Your own |
-| cPanel | Uploading the site | Ask the hosting vendor | _fill in_ |
-| WordPress admin of www.mgrc.com.my | The "Shop" menu tab (Appearance → Menus) | Ask IT | _fill in_ |
-| Domain and DNS of `mgrc.com.my` | Only if the address or hosting changes | Ask IT or the hosting vendor | _fill in_ |
-| WhatsApp business number | Replying to orders | Ask Genomics | _fill in_ |
+| Login | Needed for | Hint |
+|---|---|---|
+| Company GitHub account | Code, repo settings, giving access | Use "Forgot password" with the company account's email |
+| Your own GitHub account | Pushing code | An admin of the company GitHub account can add you under Settings → Collaborators |
+| cPanel | Uploading the site | Ask the hosting vendor |
+| WordPress admin of www.mgrc.com.my | The "Shop" menu tab (Appearance → Menus) | Ask IT |
+| Domain and DNS of `mgrc.com.my` | Only if the address or hosting changes | Ask IT or the hosting vendor |
+| WhatsApp business number | Replying to orders | Ask Genomics |
 
 ## Common problems
 
@@ -238,4 +247,4 @@ npm run lint
 npm run build
 ```
 
-Check on testshop, then commit `package.json` and `package-lock.json`. `next`, `react` and `react-dom` are fixed to exact versions, so `npm update` skips them. Before moving to a new big version of Next.js, read its upgrade guide and do it separately from other work.
+Check with `npm run dev`, then commit `package.json` and `package-lock.json`. `next`, `react` and `react-dom` are fixed to exact versions, so `npm update` skips them. Before moving to a new big version of Next.js, read its upgrade guide and do it separately from other work.
